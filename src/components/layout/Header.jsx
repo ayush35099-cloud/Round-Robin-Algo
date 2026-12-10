@@ -20,8 +20,8 @@ export default function Header({ title, onMenuClick, theme, onToggleTheme }) {
           className="border p-2 lg:hidden cursor-pointer"
           style={{
             backgroundColor: 'var(--bg-surface)',
-            borderColor: 'var(--border-strong)',
-            color: 'var(--text-primary)',
+            borderColor: 'var(--border-subtle)',
+            color: 'var(--text-heading)',
           }}
           aria-label="Open navigation menu"
         >
@@ -36,11 +36,16 @@ export default function Header({ title, onMenuClick, theme, onToggleTheme }) {
           >
             <span>Round Robin Scheduler</span>
             <ChevronRight className="h-3 w-3" />
-            <span style={{ color: 'var(--text-secondary)' }}>{title}</span>
+            <span
+              className="font-medium"
+              style={{ color: 'var(--text-heading)' }}
+            >
+              {title}
+            </span>
           </nav>
           <h1
-            className="font-display truncate text-lg font-semibold tracking-wide uppercase sm:hidden"
-            style={{ color: 'var(--text-primary)' }}
+            className="font-serif-heading truncate text-xl font-semibold sm:hidden"
+            style={{ color: 'var(--text-heading)' }}
           >
             {title}
           </h1>

@@ -4,7 +4,7 @@ import Logo from '../common/Logo';
 import NavigationItem from '../common/NavigationItem';
 
 /**
- * Editorial sidebar with desktop collapse support and mobile drawer.
+ * Deep Olive editorial sidebar with desktop collapse support and mobile drawer.
  */
 export default function Sidebar({
   activeId,
@@ -18,7 +18,7 @@ export default function Sidebar({
     <>
       {isOpen && (
         <div
-          className="fixed inset-0 z-30 bg-black/60 backdrop-blur-xs lg:hidden"
+          className="fixed inset-0 z-30 bg-black/45 lg:hidden"
           onClick={onClose}
           aria-hidden="true"
         />
@@ -30,12 +30,13 @@ export default function Sidebar({
         } ${collapsed ? 'lg:w-20' : 'w-72'}`}
         style={{
           backgroundColor: 'var(--bg-sidebar)',
-          borderColor: 'var(--border-subtle)',
+          borderColor: 'var(--border-sidebar)',
+          color: 'var(--text-sidebar)',
         }}
       >
         <div
           className="flex h-16 items-center justify-between border-b px-4"
-          style={{ borderColor: 'var(--border-subtle)' }}
+          style={{ borderColor: 'var(--border-sidebar)' }}
         >
           <Logo collapsed={collapsed} />
 
@@ -43,7 +44,7 @@ export default function Sidebar({
             type="button"
             onClick={onClose}
             className="p-1.5 lg:hidden cursor-pointer"
-            style={{ color: 'var(--text-muted)' }}
+            style={{ color: 'var(--text-sidebar-muted)' }}
             aria-label="Close navigation menu"
           >
             <X className="h-4 w-4" />
@@ -53,7 +54,7 @@ export default function Sidebar({
             type="button"
             onClick={onToggleCollapse}
             className="hidden p-1.5 lg:inline-flex cursor-pointer"
-            style={{ color: 'var(--text-muted)' }}
+            style={{ color: 'var(--text-sidebar-muted)' }}
             aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
@@ -69,7 +70,7 @@ export default function Sidebar({
           {!collapsed && (
             <p
               className="px-3 pb-2 text-[10px] font-semibold tracking-[0.2em] uppercase"
-              style={{ color: 'var(--text-muted)' }}
+              style={{ color: 'var(--text-sidebar-muted)' }}
             >
               Architecture
             </p>
@@ -90,12 +91,12 @@ export default function Sidebar({
 
         <div
           className="border-t p-4"
-          style={{ borderColor: 'var(--border-subtle)' }}
+          style={{ borderColor: 'var(--border-sidebar)' }}
         >
           {collapsed ? (
             <div
-              className="text-center font-display text-xs font-semibold tracking-wider uppercase"
-              style={{ color: 'var(--text-muted)' }}
+              className="text-center font-serif-heading text-sm font-semibold"
+              style={{ color: 'var(--text-sidebar-muted)' }}
             >
               P2
             </div>
@@ -104,20 +105,20 @@ export default function Sidebar({
               <div className="flex items-center justify-between text-xs">
                 <span
                   className="font-medium tracking-wider uppercase"
-                  style={{ color: 'var(--text-muted)' }}
+                  style={{ color: 'var(--text-sidebar-muted)' }}
                 >
                   Release
                 </span>
                 <span
                   className="font-semibold tracking-wide uppercase"
-                  style={{ color: 'var(--text-primary)' }}
+                  style={{ color: 'var(--text-sidebar)' }}
                 >
                   Phase 02
                 </span>
               </div>
               <p
-                className="font-serif-accent text-xs italic"
-                style={{ color: 'var(--text-muted)' }}
+                className="font-serif-heading text-sm italic"
+                style={{ color: 'var(--text-sidebar-muted)' }}
               >
                 Editorial Design System &amp; Layout
               </p>

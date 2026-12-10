@@ -55,7 +55,7 @@ const ALGORITHM_STEPS = [
 ];
 
 /**
- * Phase 2 editorial dashboard homepage.
+ * Editorial dashboard homepage styled in Sandy White and Deep Olive.
  */
 export default function Dashboard({ onNavigate }) {
   const moduleLinks = NAV_ITEMS.filter((item) => !item.isImplemented);
@@ -68,25 +68,25 @@ export default function Dashboard({ onNavigate }) {
         style={{ borderColor: 'var(--border-subtle)' }}
       >
         <p
-          className="font-serif-accent text-sm italic tracking-wide sm:text-base"
+          className="text-xs font-medium tracking-[0.2em] uppercase"
           style={{ color: 'var(--text-muted)' }}
         >
           Operating Systems · Preemptive Time-Sharing Simulator
         </p>
 
         <h1
-          className="font-display mt-3 text-4xl font-bold tracking-tight uppercase leading-[0.95] sm:text-6xl lg:text-7xl"
-          style={{ color: 'var(--text-primary)' }}
+          className="font-serif-heading mt-4 text-5xl font-semibold tracking-tight leading-[0.95] sm:text-6xl lg:text-7xl"
+          style={{ color: 'var(--text-heading)' }}
         >
-          CPU SCHEDULING,
+          CPU Scheduling,
           <br />
-          REIMAGINED.
+          <span className="italic font-medium">Reimagined.</span>
         </h1>
 
-        <div className="mt-6 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="mt-7 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <p
             className="max-w-xl text-sm leading-relaxed sm:text-base"
-            style={{ color: 'var(--text-secondary)' }}
+            style={{ color: 'var(--text-primary)' }}
           >
             Explore how Round Robin scheduling distributes CPU time fairly
             across competing processes.
@@ -113,13 +113,13 @@ export default function Dashboard({ onNavigate }) {
         <div className="mb-6 flex items-baseline justify-between gap-4">
           <h2
             id="intro-heading"
-            className="font-display text-xl font-semibold tracking-wider uppercase sm:text-2xl"
-            style={{ color: 'var(--text-primary)' }}
+            className="font-serif-heading text-2xl font-semibold tracking-tight sm:text-3xl"
+            style={{ color: 'var(--text-heading)' }}
           >
             Foundations
           </h2>
           <span
-            className="font-serif-accent text-sm italic"
+            className="text-xs font-medium tracking-wider uppercase"
             style={{ color: 'var(--text-muted)' }}
           >
             Core concepts
@@ -133,20 +133,20 @@ export default function Dashboard({ onNavigate }) {
           {INTRODUCTION_TOPICS.map((topic) => (
             <article key={topic.index} className="space-y-2.5">
               <span
-                className="font-display block text-xs font-semibold tracking-[0.2em]"
+                className="block text-xs font-semibold tracking-[0.2em]"
                 style={{ color: 'var(--text-muted)' }}
               >
                 {topic.index}
               </span>
               <h3
-                className="text-base font-semibold tracking-tight"
-                style={{ color: 'var(--text-primary)' }}
+                className="font-serif-heading text-xl font-semibold"
+                style={{ color: 'var(--text-heading)' }}
               >
                 {topic.title}
               </h3>
               <p
                 className="text-sm leading-relaxed"
-                style={{ color: 'var(--text-muted)' }}
+                style={{ color: 'var(--text-primary)' }}
               >
                 {topic.body}
               </p>
@@ -160,13 +160,13 @@ export default function Dashboard({ onNavigate }) {
         <div className="mb-6 flex items-baseline justify-between gap-4">
           <h2
             id="algorithm-heading"
-            className="font-display text-xl font-semibold tracking-wider uppercase sm:text-2xl"
-            style={{ color: 'var(--text-primary)' }}
+            className="font-serif-heading text-2xl font-semibold tracking-tight sm:text-3xl"
+            style={{ color: 'var(--text-heading)' }}
           >
             Algorithm Cycle
           </h2>
           <span
-            className="font-serif-accent text-sm italic"
+            className="text-xs font-medium tracking-wider uppercase"
             style={{ color: 'var(--text-muted)' }}
           >
             Four-stage execution loop
@@ -197,26 +197,26 @@ export default function Dashboard({ onNavigate }) {
                 <div>
                   <div className="flex items-center justify-between">
                     <span
-                      className="font-display text-xs font-semibold tracking-[0.2em] uppercase"
+                      className="text-[11px] font-semibold tracking-[0.18em] uppercase"
                       style={{ color: 'var(--text-muted)' }}
                     >
                       Step {item.step} · {item.label}
                     </span>
                     <Icon
                       className="h-4 w-4"
-                      style={{ color: 'var(--text-muted)' }}
+                      style={{ color: 'var(--text-heading)' }}
                     />
                   </div>
 
                   <h3
-                    className="mt-5 text-sm font-semibold leading-snug"
-                    style={{ color: 'var(--text-primary)' }}
+                    className="font-serif-heading mt-5 text-lg font-semibold leading-snug"
+                    style={{ color: 'var(--text-heading)' }}
                   >
                     {item.title}
                   </h3>
                   <p
                     className="mt-2 text-xs leading-relaxed"
-                    style={{ color: 'var(--text-muted)' }}
+                    style={{ color: 'var(--text-primary)' }}
                   >
                     {item.detail}
                   </p>
@@ -232,13 +232,13 @@ export default function Dashboard({ onNavigate }) {
         <div className="mb-6 flex items-baseline justify-between gap-4">
           <h2
             id="modules-heading"
-            className="font-display text-xl font-semibold tracking-wider uppercase sm:text-2xl"
-            style={{ color: 'var(--text-primary)' }}
+            className="font-serif-heading text-2xl font-semibold tracking-tight sm:text-3xl"
+            style={{ color: 'var(--text-heading)' }}
           >
             Simulator Modules
           </h2>
           <span
-            className="font-serif-accent text-sm italic"
+            className="text-xs font-medium tracking-wider uppercase"
             style={{ color: 'var(--text-muted)' }}
           >
             Upcoming workspace views
@@ -262,13 +262,13 @@ export default function Dashboard({ onNavigate }) {
                 <div className="flex min-w-0 items-start gap-4 sm:items-center">
                   <Icon
                     className="mt-0.5 h-4 w-4 shrink-0 sm:mt-0"
-                    style={{ color: 'var(--text-muted)' }}
+                    style={{ color: 'var(--text-heading)' }}
                   />
                   <div className="min-w-0">
                     <div className="flex items-center gap-3">
                       <span
                         className="text-sm font-semibold tracking-tight"
-                        style={{ color: 'var(--text-primary)' }}
+                        style={{ color: 'var(--text-heading)' }}
                       >
                         {module.label}
                       </span>
@@ -293,7 +293,7 @@ export default function Dashboard({ onNavigate }) {
 
                 <ArrowUpRight
                   className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  style={{ color: 'var(--text-muted)' }}
+                  style={{ color: 'var(--text-heading)' }}
                 />
               </button>
             );

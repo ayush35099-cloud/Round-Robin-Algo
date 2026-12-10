@@ -46,21 +46,21 @@ export default function PlaceholderPage({
           </div>
 
           <h1
-            className="font-display mt-6 text-3xl font-bold tracking-tight uppercase sm:text-4xl"
-            style={{ color: 'var(--text-primary)' }}
+            className="font-serif-heading mt-6 text-4xl font-semibold tracking-tight sm:text-5xl"
+            style={{ color: 'var(--text-heading)' }}
           >
             {title}
           </h1>
 
           <p
-            className="mt-3 text-sm leading-relaxed sm:text-base"
-            style={{ color: 'var(--text-secondary)' }}
+            className="mt-4 text-sm leading-relaxed sm:text-base"
+            style={{ color: 'var(--text-primary)' }}
           >
             {summary}
           </p>
 
           <p
-            className="font-serif-accent mt-4 border-l-2 pl-4 text-sm italic"
+            className="font-serif-heading mt-5 border-l-2 pl-4 text-base italic"
             style={{
               borderColor: 'var(--border-strong)',
               color: 'var(--text-muted)',
@@ -72,10 +72,11 @@ export default function PlaceholderPage({
           <button
             type="button"
             onClick={onBack}
-            className="theme-transition mt-8 inline-flex items-center gap-2 border px-4 py-2 text-xs font-semibold tracking-wider uppercase cursor-pointer"
+            className="theme-transition mt-8 inline-flex items-center gap-2 border px-5 py-2.5 text-xs font-semibold tracking-wider uppercase cursor-pointer"
             style={{
+              backgroundColor: 'var(--bg-accent)',
               borderColor: 'var(--border-strong)',
-              color: 'var(--text-primary)',
+              color: 'var(--text-on-accent)',
             }}
           >
             <ArrowLeft className="h-3.5 w-3.5" />

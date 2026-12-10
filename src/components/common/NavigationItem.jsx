@@ -1,5 +1,5 @@
 /**
- * Single navigation link inside the editorial sidebar.
+ * Single navigation link inside the Deep Olive sidebar.
  */
 export default function NavigationItem({
   item,
@@ -17,14 +17,14 @@ export default function NavigationItem({
       aria-current={isActive ? 'page' : undefined}
       className="theme-transition group relative flex w-full items-center justify-between px-3 py-2.5 text-left text-sm cursor-pointer"
       style={{
-        backgroundColor: isActive ? 'var(--bg-accent)' : 'transparent',
-        color: isActive ? 'var(--text-on-accent)' : 'var(--text-secondary)',
+        backgroundColor: isActive ? 'var(--bg-sidebar-active)' : 'transparent',
+        color: isActive ? 'var(--text-sidebar)' : 'var(--text-sidebar-muted)',
       }}
     >
       <span
         className="absolute inset-y-1.5 left-0 w-0.5 transition-opacity"
         style={{
-          backgroundColor: 'var(--accent-highlight)',
+          backgroundColor: 'var(--text-sidebar)',
           opacity: isActive ? 1 : 0,
         }}
         aria-hidden="true"
@@ -34,7 +34,7 @@ export default function NavigationItem({
         <Icon
           className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
           style={{
-            color: isActive ? 'var(--text-on-accent)' : 'var(--text-muted)',
+            color: isActive ? 'var(--text-sidebar)' : 'var(--text-sidebar-muted)',
           }}
         />
         {!collapsed && (
@@ -48,10 +48,8 @@ export default function NavigationItem({
         <span
           className="ml-2 shrink-0 border px-1.5 py-0.5 text-[10px] font-medium tracking-wider uppercase"
           style={{
-            borderColor: isActive
-              ? 'rgba(255, 240, 220, 0.35)'
-              : 'var(--border-subtle)',
-            color: isActive ? 'var(--text-on-accent)' : 'var(--text-muted)',
+            borderColor: 'var(--border-sidebar)',
+            color: isActive ? 'var(--text-sidebar)' : 'var(--text-sidebar-muted)',
           }}
         >
           {item.phaseLabel}

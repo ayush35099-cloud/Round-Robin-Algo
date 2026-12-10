@@ -2,38 +2,48 @@
 
 @layer base {
   :root,
-  [data-theme="dark"] {
-    color-scheme: dark;
-    --bg-canvas: #2d0409;
-    --bg-sidebar: #4a0710;
-    --bg-surface: #3b050c;
-    --bg-surface-hover: #580914;
-    --bg-accent: #790b13;
-    --bg-accent-hover: #8f101a;
-    --text-primary: #fff0dc;
-    --text-secondary: #f8ebdd;
-    --text-muted: #c98c8d;
-    --text-on-accent: #fff0dc;
-    --border-subtle: rgba(255, 240, 220, 0.14);
-    --border-strong: rgba(255, 240, 220, 0.28);
-    --accent-highlight: #fff0dc;
-  }
-
   [data-theme="light"] {
     color-scheme: light;
-    --bg-canvas: #fff0dc;
-    --bg-sidebar: #f8ebdd;
-    --bg-surface: #fdf7ef;
-    --bg-surface-hover: #f3e1ce;
-    --bg-accent: #790b13;
-    --bg-accent-hover: #4a0710;
-    --text-primary: #29191a;
-    --text-secondary: #4a0710;
-    --text-muted: #826f69;
-    --text-on-accent: #fff0dc;
-    --border-subtle: rgba(121, 11, 19, 0.15);
-    --border-strong: rgba(121, 11, 19, 0.32);
-    --accent-highlight: #790b13;
+    --bg-canvas: #f4f1ea;
+    --bg-surface: #faf9f5;
+    --bg-surface-hover: #ece8dc;
+    --bg-accent: #3d4d39;
+    --bg-accent-hover: #29362b;
+    --bg-sidebar: #3d4d39;
+    --bg-sidebar-active: #29362b;
+    --text-sidebar: #f4f1ea;
+    --text-sidebar-muted: #c8cbbd;
+    --border-sidebar: rgba(244, 241, 234, 0.16);
+    --text-primary: #29362b;
+    --text-heading: #3d4d39;
+    --text-secondary: #3d4d39;
+    --text-muted: #88877f;
+    --text-on-accent: #f4f1ea;
+    --border-subtle: #dddcd2;
+    --border-strong: #66745f;
+    --accent-highlight: #66745f;
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --bg-canvas: #212b22;
+    --bg-surface: #29362b;
+    --bg-surface-hover: #324134;
+    --bg-accent: #66745f;
+    --bg-accent-hover: #76856e;
+    --bg-sidebar: #1b241c;
+    --bg-sidebar-active: #3d4d39;
+    --text-sidebar: #f4f1ea;
+    --text-sidebar-muted: #a9b1a0;
+    --border-sidebar: rgba(244, 241, 234, 0.12);
+    --text-primary: #f4f1ea;
+    --text-heading: #faf9f5;
+    --text-secondary: #e2dfd5;
+    --text-muted: #a9b1a0;
+    --text-on-accent: #faf9f5;
+    --border-subtle: rgba(221, 220, 210, 0.16);
+    --border-strong: #66745f;
+    --accent-highlight: #f4f1ea;
   }
 
   body {
@@ -45,11 +55,7 @@
   }
 }
 
-.font-display {
-  font-family: "Oswald", ui-sans-serif, system-ui, sans-serif;
-}
-
-.font-serif-accent {
+.font-serif-heading {
   font-family: "Cormorant Garamond", Georgia, Cambria, serif;
 }
 

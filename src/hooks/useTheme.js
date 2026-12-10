@@ -3,8 +3,8 @@ import { useEffect, useState } from 'react';
 const STORAGE_KEY = 'rr-scheduler-theme';
 
 /**
- * Manages dark/light theme state with localStorage persistence.
- * Defaults to 'dark' (Deep Crimson Burgundy + Warm Ivory Cream).
+ * Manages light (Sandy White + Deep Olive) and dark (Dark Olive + Sandy White)
+ * theme state with localStorage persistence.
  */
 export function useTheme() {
   const [theme, setTheme] = useState(() => {
@@ -16,7 +16,7 @@ export function useTheme() {
     } catch {
       // Ignore storage access errors
     }
-    return 'dark';
+    return 'light';
   });
 
   useEffect(() => {
@@ -29,7 +29,7 @@ export function useTheme() {
   }, [theme]);
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
   return { theme, setTheme, toggleTheme };

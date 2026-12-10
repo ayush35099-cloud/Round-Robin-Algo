@@ -1,5 +1,5 @@
 /**
- * Editorial brand mark for Round Robin Scheduler.
+ * Editorial brand mark for Round Robin Scheduler inside the Deep Olive sidebar.
  */
 export default function Logo({ collapsed = false }) {
   return (
@@ -7,9 +7,9 @@ export default function Logo({ collapsed = false }) {
       <div
         className="flex h-9 w-9 shrink-0 items-center justify-center border"
         style={{
-          backgroundColor: 'var(--bg-accent)',
-          borderColor: 'var(--border-strong)',
-          color: 'var(--text-on-accent)',
+          backgroundColor: 'var(--bg-sidebar-active)',
+          borderColor: 'var(--border-sidebar)',
+          color: 'var(--text-sidebar)',
         }}
         aria-hidden="true"
       >
@@ -28,14 +28,14 @@ export default function Logo({ collapsed = false }) {
       {!collapsed && (
         <div className="min-w-0 leading-none">
           <span
-            className="font-display block text-base font-semibold tracking-wider uppercase"
-            style={{ color: 'var(--text-primary)' }}
+            className="font-serif-heading block text-lg font-semibold tracking-wide"
+            style={{ color: 'var(--text-sidebar)' }}
           >
             Round Robin
           </span>
           <span
-            className="font-serif-accent mt-0.5 block text-xs italic tracking-wide"
-            style={{ color: 'var(--text-muted)' }}
+            className="mt-0.5 block text-[10px] font-medium tracking-[0.18em] uppercase"
+            style={{ color: 'var(--text-sidebar-muted)' }}
           >
             CPU Scheduler
           </span>
