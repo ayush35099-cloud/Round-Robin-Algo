@@ -20,8 +20,8 @@ export const NAV_ITEMS = [
     id: 'process-manager',
     label: 'Process Manager',
     icon: ListChecks,
-    isImplemented: false,
-    phaseLabel: 'Phase 3',
+    isImplemented: true,
+    phaseLabel: 'Active',
     description:
       'Define and organize competing processes with arrival time and CPU burst length.',
   },

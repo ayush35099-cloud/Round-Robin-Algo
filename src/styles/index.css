@@ -22,6 +22,7 @@
     --border-subtle: #dddcd2;
     --border-strong: #66745f;
     --accent-highlight: #66745f;
+    --text-error: #8c2d2d;
   }
 
   [data-theme="dark"] {
@@ -44,6 +45,7 @@
     --border-subtle: rgba(221, 220, 210, 0.16);
     --border-strong: #66745f;
     --accent-highlight: #f4f1ea;
+    --text-error: #e8a598;
   }
 
   body {

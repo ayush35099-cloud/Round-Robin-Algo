@@ -20,7 +20,7 @@ export default function App() {
 
     switch (activeItem.id) {
       case 'process-manager':
-        return <ProcessManager onBack={goHome} />;
+        return <ProcessManager onNavigate={setActiveId} />;
       case 'scheduler':
         return <Scheduler onBack={goHome} />;
       case 'gantt-chart':
