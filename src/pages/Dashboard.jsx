@@ -4,18 +4,18 @@ import { NAV_ITEMS } from '../utils/navigation';
 const INTRODUCTION_TOPICS = [
   {
     index: '01',
-    title: 'What CPU Scheduling Means',
-    body: 'In multitasking operating systems, multiple ready processes contend for a single CPU core. The scheduler decides which process runs next to keep the processor utilized and responsive.',
+    title: 'What CPU Scheduling Is',
+    body: 'In multitasking operating systems, multiple runnable processes contend for CPU execution. Scheduling algorithms decide which ready process runs next to maximize responsiveness and processor utilization.',
   },
   {
     index: '02',
-    title: 'What Round Robin Scheduling Is',
-    body: 'Round Robin is a preemptive, fair scheduling algorithm designed for time-sharing systems. Every process receives an equal turn on the CPU in circular FIFO order without starvation.',
+    title: 'Why Algorithms Are Needed',
+    body: 'Without fair scheduling, long CPU-bound tasks can monopolize the processor and starve shorter interactive work. Comparing FCFS, SJF, Priority, and Round Robin reveals these trade-offs directly.',
   },
   {
     index: '03',
-    title: 'Why Time Quantum Matters',
-    body: 'The time quantum sets the maximum slice a process may execute before preemption. Too small increases context-switch overhead; too large causes Round Robin to behave like First-Come, First-Served.',
+    title: 'What This Simulator Offers',
+    body: 'Define custom processes with arrival, burst, and priority values, execute Round Robin with configurable time quanta, inspect Gantt timelines, play back execution, and compare all four algorithms.',
   },
 ];
 
@@ -54,11 +54,87 @@ const ALGORITHM_STEPS = [
   },
 ];
 
+const WORKFLOW_STEPS = [
+  'Add processes with unique IDs, Arrival Time, Burst Time, and Priority in Process Manager.',
+  'Configure the Round Robin Time Quantum (q) in Scheduler.',
+  'Run the Round Robin simulation to generate the execution timeline.',
+  'Inspect proportional execution blocks and CPU idle intervals in Gantt Chart.',
+  'Analyze Completion, Turnaround, Waiting Time, CPU Utilization, and Throughput.',
+  'Use Playback Controls (Play, Pause, Step, Speed) to watch live process state transitions.',
+  'Compare FCFS, non-preemptive SJF, non-preemptive Priority, and Round Robin side by side.',
+];
+
+const SUPPORTED_ALGORITHMS = [
+  {
+    name: 'FCFS (First Come First Served)',
+    rule: 'Non-preemptive · Arrival Order',
+    detail: 'Executes processes strictly in order of arrival until completion.',
+  },
+  {
+    name: 'SJF (Shortest Job First)',
+    rule: 'Non-preemptive · Shortest Burst',
+    detail: 'Selects the arrived process with the smallest CPU burst time.',
+  },
+  {
+    name: 'Priority Scheduling',
+    rule: 'Non-preemptive · 1 = Highest',
+    detail: 'Selects the arrived process with the smallest priority number.',
+  },
+  {
+    name: 'Round Robin (RR)',
+    rule: 'Preemptive · Circular FIFO Queue',
+    detail: 'Allocates a configurable time quantum per turn for fair time sharing.',
+  },
+];
+
+const OS_GLOSSARY = [
+  {
+    term: 'CPU Scheduling',
+    meaning: 'Selecting which ready process receives the CPU next.',
+  },
+  {
+    term: 'Ready Queue',
+    meaning: 'Queue of arrived processes waiting for CPU execution.',
+  },
+  {
+    term: 'Arrival Time (AT)',
+    meaning: 'Timestamp when a process enters the ready queue.',
+  },
+  {
+    term: 'Burst Time (BT)',
+    meaning: 'Total CPU time required by a process to complete.',
+  },
+  {
+    term: 'Completion Time (CT)',
+    meaning: 'Timestamp when a process finishes its final CPU unit.',
+  },
+  {
+    term: 'Turnaround Time (TAT)',
+    meaning: 'Total elapsed time from arrival to completion (CT − AT).',
+  },
+  {
+    term: 'Waiting Time (WT)',
+    meaning: 'Time spent waiting in the ready queue (TAT − BT).',
+  },
+  {
+    term: 'Time Quantum (q)',
+    meaning: 'Maximum continuous CPU slice granted per turn in Round Robin.',
+  },
+  {
+    term: 'Context Switching',
+    meaning: 'Switching CPU execution from one process to another.',
+  },
+  {
+    term: 'CPU Idle Time',
+    meaning: 'Intervals when no arrived process is ready to execute.',
+  },
+];
+
 /**
- * Editorial dashboard homepage styled in Sandy White and Deep Olive.
+ * Editorial dashboard homepage for Round Robin CPU Scheduling Simulator.
  */
 export default function Dashboard({ onNavigate }) {
-  const moduleLinks = NAV_ITEMS.filter((item) => !item.isImplemented);
+  const moduleLinks = NAV_ITEMS.filter((item) => item.id !== 'dashboard');
 
   return (
     <div className="space-y-14 pb-8">
@@ -71,7 +147,7 @@ export default function Dashboard({ onNavigate }) {
           className="text-xs font-medium tracking-[0.2em] uppercase"
           style={{ color: 'var(--text-muted)' }}
         >
-          Operating Systems · Preemptive Time-Sharing Simulator
+          Round Robin CPU Scheduling Simulator
         </p>
 
         <h1
@@ -88,23 +164,39 @@ export default function Dashboard({ onNavigate }) {
             className="max-w-xl text-sm leading-relaxed sm:text-base"
             style={{ color: 'var(--text-primary)' }}
           >
-            Explore how Round Robin scheduling distributes CPU time fairly
-            across competing processes.
+            An interactive CPU scheduling simulator and algorithm comparison
+            platform. Explore how Round Robin distributes CPU time fairly across
+            competing processes.
           </p>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('scheduler')}
-            className="theme-transition inline-flex w-fit items-center gap-2.5 border px-5 py-2.5 text-xs font-semibold tracking-widest uppercase cursor-pointer"
-            style={{
-              backgroundColor: 'var(--bg-accent)',
-              borderColor: 'var(--border-strong)',
-              color: 'var(--text-on-accent)',
-            }}
-          >
-            <span>Explore Scheduler</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </button>
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => onNavigate('process-manager')}
+              className="theme-transition inline-flex w-fit items-center gap-2 border px-4 py-2.5 text-xs font-semibold tracking-widest uppercase cursor-pointer"
+              style={{
+                backgroundColor: 'var(--bg-surface)',
+                borderColor: 'var(--border-subtle)',
+                color: 'var(--text-heading)',
+              }}
+            >
+              <span>Manage Processes</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onNavigate('scheduler')}
+              className="theme-transition inline-flex w-fit items-center gap-2.5 border px-5 py-2.5 text-xs font-semibold tracking-widest uppercase cursor-pointer"
+              style={{
+                backgroundColor: 'var(--bg-accent)',
+                borderColor: 'var(--border-strong)',
+                color: 'var(--text-on-accent)',
+              }}
+            >
+              <span>Explore Scheduler</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
         </div>
       </section>
 
@@ -163,7 +255,7 @@ export default function Dashboard({ onNavigate }) {
             className="font-serif-heading text-2xl font-semibold tracking-tight sm:text-3xl"
             style={{ color: 'var(--text-heading)' }}
           >
-            Algorithm Cycle
+            Round Robin Cycle
           </h2>
           <span
             className="text-xs font-medium tracking-wider uppercase"
@@ -227,6 +319,133 @@ export default function Dashboard({ onNavigate }) {
         </div>
       </section>
 
+      {/* Supported Algorithms & Workflow */}
+      <section
+        aria-label="Supported Algorithms and Simulator Workflow"
+        className="grid gap-8 lg:grid-cols-2"
+      >
+        <div
+          className="border p-6"
+          style={{
+            backgroundColor: 'var(--bg-surface)',
+            borderColor: 'var(--border-subtle)',
+          }}
+        >
+          <h2
+            className="font-serif-heading text-2xl font-semibold tracking-tight"
+            style={{ color: 'var(--text-heading)' }}
+          >
+            Supported Algorithms
+          </h2>
+          <div
+            className="mt-4 divide-y border-t"
+            style={{ borderColor: 'var(--border-subtle)' }}
+          >
+            {SUPPORTED_ALGORITHMS.map((algo) => (
+              <div
+                key={algo.name}
+                className="py-3.5"
+                style={{ borderColor: 'var(--border-subtle)' }}
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3
+                    className="text-sm font-semibold"
+                    style={{ color: 'var(--text-heading)' }}
+                  >
+                    {algo.name}
+                  </h3>
+                  <span
+                    className="text-[11px] font-medium uppercase"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    {algo.rule}
+                  </span>
+                </div>
+                <p
+                  className="mt-1 text-xs leading-relaxed"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  {algo.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div
+          className="border p-6"
+          style={{
+            backgroundColor: 'var(--bg-surface)',
+            borderColor: 'var(--border-subtle)',
+          }}
+        >
+          <h2
+            className="font-serif-heading text-2xl font-semibold tracking-tight"
+            style={{ color: 'var(--text-heading)' }}
+          >
+            Simulator Workflow
+          </h2>
+          <ol
+            className="mt-4 divide-y border-t"
+            style={{ borderColor: 'var(--border-subtle)' }}
+          >
+            {WORKFLOW_STEPS.map((stepText, index) => (
+              <li
+                key={stepText}
+                className="flex items-start gap-3 py-3 text-xs leading-relaxed"
+                style={{ borderColor: 'var(--border-subtle)' }}
+              >
+                <span
+                  className="font-semibold tabular-nums"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span style={{ color: 'var(--text-primary)' }}>{stepText}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Operating Systems Terminology */}
+      <section aria-labelledby="glossary-heading">
+        <div className="mb-6 flex items-baseline justify-between gap-4">
+          <h2
+            id="glossary-heading"
+            className="font-serif-heading text-2xl font-semibold tracking-tight sm:text-3xl"
+            style={{ color: 'var(--text-heading)' }}
+          >
+            Operating Systems Terminology
+          </h2>
+          <span
+            className="text-xs font-medium tracking-wider uppercase"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            Key definitions
+          </span>
+        </div>
+
+        <dl
+          className="grid gap-x-8 gap-y-4 border-t border-b py-6 sm:grid-cols-2"
+          style={{ borderColor: 'var(--border-subtle)' }}
+        >
+          {OS_GLOSSARY.map((entry) => (
+            <div key={entry.term} className="space-y-0.5">
+              <dt
+                className="text-xs font-semibold uppercase tracking-wider"
+                style={{ color: 'var(--text-heading)' }}
+              >
+                {entry.term}
+              </dt>
+              <dd className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+                {entry.meaning}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
       {/* Project Navigation */}
       <section aria-labelledby="modules-heading">
         <div className="mb-6 flex items-baseline justify-between gap-4">
@@ -241,7 +460,7 @@ export default function Dashboard({ onNavigate }) {
             className="text-xs font-medium tracking-wider uppercase"
             style={{ color: 'var(--text-muted)' }}
           >
-            Upcoming workspace views
+            Active workspace views
           </span>
         </div>
 
