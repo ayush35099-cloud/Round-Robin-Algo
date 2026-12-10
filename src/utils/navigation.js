@@ -2,6 +2,7 @@ import {
   Activity,
   BarChart3,
   Cpu,
+  GitCompareArrows,
   LayoutDashboard,
   ListChecks,
 } from 'lucide-react';
@@ -51,5 +52,14 @@ export const NAV_ITEMS = [
     phaseLabel: 'Active',
     description:
       'Evaluate waiting time, turnaround time, and sensitivity across time quanta.',
+  },
+  {
+    id: 'algorithm-comparison',
+    label: 'Algorithm Comparison',
+    icon: GitCompareArrows,
+    isImplemented: true,
+    phaseLabel: 'Active',
+    description:
+      'Compare FCFS, non-preemptive SJF, Priority, and Round Robin on identical inputs.',
   },
 ];

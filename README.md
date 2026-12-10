@@ -5,7 +5,7 @@ An interactive, client-side Operating Systems web application built to simulate 
 - **GitHub Repository:** https://github.com/ayush35099-cloud/Round-Robin-Algo
 - **Live Website:** https://ayush35099-cloud.github.io/Round-Robin-Algo/
 - **Technology Stack:** React 19, Vite 8, JavaScript (ES Modules), Tailwind CSS v4, Lucide React, Node.js Test Runner, GitHub Actions, GitHub Pages
-- **Current Development Status:** **Phase 7 – Interactive CPU Simulation Playback (Completed)**
+- **Current Development Status:** **Phase 8 – CPU Scheduling Algorithm Comparison (Completed)**
 
 ---
 
@@ -81,10 +81,24 @@ When multiple processes share a single CPU, non-preemptive execution allows long
 - Live **Simulation Time** clock supporting fractional timestamps, active Gantt segment highlighting, auto-scroll, and `CPU IDLE` handling
 - Real-time **Process Status** panel tracking `NOT ARRIVED`, `READY`, `RUNNING`, and `COMPLETED` states
 
+**Phase 8 – CPU Scheduling Algorithm Comparison**
+- Added **FCFS** (`fcfs.js`), **Non-Preemptive SJF** (`sjf.js`), and **Non-Preemptive Priority** (`priority.js`) alongside existing **Round Robin** (`roundRobin.js`)
+- Backward-compatible **Priority** field in Process Manager (`1 = Highest`, defaults to `1` for existing stored processes)
+- Side-by-side **Performance Comparison Table** highlighting best values and ties across Average WT, Average TAT, CPU Utilization, and Throughput
+- Four comparative bar visualizations and four synchronized **Gantt Charts** sharing consistent process colours
+- Workload-driven **Best-Performing Algorithm Insights** and student-friendly algorithm explanations
+- Automatic stale-comparison invalidation whenever processes, priorities, or time quantum change
+
 ### Planned Features
-- **Phase 8:** Multi-Quantum Performance Analysis & Comparison
 - **Phase 9:** End-to-End Testing & Performance Optimization
 - **Phase 10:** Final Deployment & Academic Documentation Polish
+
+### Algorithm Assumptions (Phase 8)
+- **FCFS:** Non-preemptive; executes in arrival order, preserving original input order on ties.
+- **SJF:** Non-preemptive; selects the shortest available burst time among arrived processes (ties broken by arrival time, then input order).
+- **Priority:** Non-preemptive; smaller priority numbers indicate higher priority (`1` = highest), with ties broken by arrival time, then input order.
+- **Round Robin:** Preemptive FIFO ready queue using the configurable Time Quantum.
+- All four algorithms run on the exact same immutable process snapshot.
 
 ---
 
@@ -137,7 +151,10 @@ round-robin-scheduler/
 │   └── favicon.svg
 ├── src/
 │   ├── algorithms/
-│   │   └── roundRobin.js
+│   │   ├── fcfs.js
+│   │   ├── priority.js
+│   │   ├── roundRobin.js
+│   │   └── sjf.js
 │   ├── assets/
 │   ├── components/
 │   │   ├── common/
@@ -145,6 +162,12 @@ round-robin-scheduler/
 │   │   │   ├── NavigationItem.jsx
 │   │   │   ├── PlaceholderPage.jsx
 │   │   │   └── ThemeToggle.jsx
+│   │   ├── comparison/
+│   │   │   ├── ComparisonCharts.jsx
+│   │   │   ├── ComparisonControls.jsx
+│   │   │   ├── ComparisonGanttGrid.jsx
+│   │   │   ├── ComparisonInsights.jsx
+│   │   │   └── ComparisonTable.jsx
 │   │   ├── gantt/
 │   │   │   ├── HorizontalGanttChart.jsx
 │   │   │   ├── PlaybackControls.jsx
@@ -167,11 +190,13 @@ round-robin-scheduler/
 │   │       ├── ProcessRow.jsx
 │   │       └── ProcessTable.jsx
 │   ├── hooks/
+│   │   ├── useComparison.js
 │   │   ├── usePlayback.js
 │   │   ├── useProcesses.js
 │   │   ├── useScheduler.js
 │   │   └── useTheme.js
 │   ├── pages/
+│   │   ├── AlgorithmComparison.jsx
 │   │   ├── Dashboard.jsx
 │   │   ├── GanttChart.jsx
 │   │   ├── PerformanceAnalysis.jsx
@@ -180,6 +205,7 @@ round-robin-scheduler/
 │   ├── styles/
 │   │   └── index.css
 │   ├── utils/
+│   │   ├── algorithmComparison.js
 │   │   ├── ganttColors.js
 │   │   ├── navigation.js
 │   │   ├── performanceMetrics.js
@@ -190,6 +216,7 @@ round-robin-scheduler/
 │   ├── App.jsx
 │   └── main.jsx
 ├── tests/
+│   ├── comparison.test.js
 │   ├── ganttColors.test.js
 │   ├── performanceMetrics.test.js
 │   ├── playback.test.js
@@ -255,6 +282,7 @@ This project deploys automatically to **GitHub Pages** via `.github/workflows/de
 6. Click **Run Simulation** to execute the Round Robin algorithm.
 7. Review the **Simulation Summary**, then click **View Gantt Chart** (or open **Gantt Chart** in the sidebar) to inspect the proportional CPU Execution Timeline and use **Play / Pause / Step / Speed** controls to watch process states evolve in real time.
 8. Open **Performance Analysis** in the sidebar to review per-process CT, TAT, WT, averages, CPU Utilization, Throughput, and metric formulas.
+9. Open **Algorithm Comparison** in the sidebar, set the Round Robin Time Quantum, and click **Run Comparison** to compare FCFS, SJF, Priority, and Round Robin side by side.
 
 ---
 
@@ -267,7 +295,7 @@ This project deploys automatically to **GitHub Pages** via `.github/workflows/de
 - **Phase 5 – Gantt Chart Visualization:** COMPLETED
 - **Phase 6 – Performance Calculations:** COMPLETED
 - **Phase 7 – Interactive Simulation:** COMPLETED
-- **Phase 8 – Performance Analysis:** PLANNED
+- **Phase 8 – Performance Analysis:** COMPLETED
 - **Phase 9 – Testing & Optimization:** PLANNED
 - **Phase 10 – Final Deployment & Documentation:** PLANNED
 

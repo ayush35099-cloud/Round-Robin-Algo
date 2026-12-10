@@ -31,6 +31,12 @@ export default function ProcessRow({ process, isEditing, onEdit, onDelete }) {
       >
         {process.burstTime}
       </td>
+      <td
+        className="px-4 py-3.5 text-sm tabular-nums whitespace-nowrap"
+        style={{ color: 'var(--text-primary)' }}
+      >
+        {process.priority ?? 1}
+      </td>
       <td className="px-4 py-3.5 text-right whitespace-nowrap">
         <div className="inline-flex items-center gap-2">
           <button

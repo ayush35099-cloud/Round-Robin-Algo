@@ -6,6 +6,7 @@ const INITIAL_VALUES = {
   id: '',
   arrivalTime: '',
   burstTime: '',
+  priority: '1',
 };
 
 /**
@@ -24,6 +25,7 @@ export default function ProcessForm({
           id: editingProcess.id,
           arrivalTime: String(editingProcess.arrivalTime),
           burstTime: String(editingProcess.burstTime),
+          priority: String(editingProcess.priority ?? 1),
         }
       : INITIAL_VALUES,
   );
@@ -81,7 +83,10 @@ export default function ProcessForm({
         borderColor: 'var(--border-subtle)',
       }}
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b pb-4" style={{ borderColor: 'var(--border-subtle)' }}>
+      <div
+        className="flex flex-wrap items-baseline justify-between gap-2 border-b pb-4"
+        style={{ borderColor: 'var(--border-subtle)' }}
+      >
         <div>
           <h2
             id="process-form-heading"
@@ -92,8 +97,8 @@ export default function ProcessForm({
           </h2>
           <p className="mt-0.5 text-xs" style={{ color: 'var(--text-muted)' }}>
             {isEditing
-              ? 'Modify the process identifier, arrival time, or burst length.'
-              : 'Enter a unique Process ID along with its arrival and CPU burst times.'}
+              ? 'Modify the process identifier, arrival time, burst length, or priority.'
+              : 'Enter a unique Process ID along with arrival, CPU burst time, and priority (1 = highest).'}
           </p>
         </div>
 
@@ -111,7 +116,7 @@ export default function ProcessForm({
       </div>
 
       <form onSubmit={handleSubmit} noValidate className="mt-6">
-        <div className="grid gap-5 sm:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <label
               htmlFor="process-id-input"
@@ -229,6 +234,46 @@ export default function ProcessForm({
                 style={{ color: 'var(--text-error)' }}
               >
                 {errors.burstTime}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label
+              htmlFor="priority-input"
+              className="block text-xs font-semibold tracking-wider uppercase"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              Priority (1 = High)
+            </label>
+            <input
+              id="priority-input"
+              name="priority"
+              type="number"
+              min="1"
+              step="1"
+              value={values.priority}
+              onChange={handleChange('priority')}
+              placeholder="e.g. 1"
+              aria-invalid={Boolean(errors.priority)}
+              aria-describedby={errors.priority ? 'priority-error' : undefined}
+              className="theme-transition mt-2 w-full border px-3.5 py-2.5 text-sm tabular-nums outline-none"
+              style={{
+                backgroundColor: 'var(--bg-canvas)',
+                borderColor: errors.priority
+                  ? 'var(--text-error)'
+                  : 'var(--border-subtle)',
+                color: 'var(--text-primary)',
+              }}
+            />
+            {errors.priority && (
+              <p
+                id="priority-error"
+                role="alert"
+                className="mt-1.5 text-xs font-medium"
+                style={{ color: 'var(--text-error)' }}
+              >
+                {errors.priority}
               </p>
             )}
           </div>

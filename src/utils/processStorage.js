@@ -20,6 +20,7 @@ function isValidStoredProcess(item) {
 
 /**
  * Loads processes from localStorage safely, ignoring missing or malformed JSON.
+ * Existing stored processes without a priority default to 1.
  */
 export function loadProcesses() {
   try {
@@ -46,10 +47,19 @@ export function loadProcesses() {
         continue;
       }
       seenIds.add(normalizedKey);
+
+      const priority =
+        typeof item.priority === 'number' &&
+        Number.isFinite(item.priority) &&
+        item.priority >= 1
+          ? Number(item.priority)
+          : 1;
+
       valid.push({
         id: trimmedId,
         arrivalTime: Number(item.arrivalTime),
         burstTime: Number(item.burstTime),
+        priority,
       });
     }
 

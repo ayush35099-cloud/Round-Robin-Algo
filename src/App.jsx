@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import DashboardLayout from './components/layout/DashboardLayout';
+import { useComparison } from './hooks/useComparison';
 import { useProcesses } from './hooks/useProcesses';
 import { useScheduler } from './hooks/useScheduler';
 import { useTheme } from './hooks/useTheme';
+import AlgorithmComparison from './pages/AlgorithmComparison';
 import Dashboard from './pages/Dashboard';
 import GanttChart from './pages/GanttChart';
 import PerformanceAnalysis from './pages/PerformanceAnalysis';
@@ -15,6 +17,7 @@ export default function App() {
   const { theme, toggleTheme } = useTheme();
   const processState = useProcesses();
   const schedulerState = useScheduler(processState.processes);
+  const comparisonState = useComparison(processState.processes);
 
   const activeItem =
     NAV_ITEMS.find((item) => item.id === activeId) ?? NAV_ITEMS[0];
@@ -47,6 +50,14 @@ export default function App() {
         return (
           <PerformanceAnalysis
             result={schedulerState.result}
+            onNavigate={setActiveId}
+          />
+        );
+      case 'algorithm-comparison':
+        return (
+          <AlgorithmComparison
+            processes={processState.processes}
+            comparisonState={comparisonState}
             onNavigate={setActiveId}
           />
         );

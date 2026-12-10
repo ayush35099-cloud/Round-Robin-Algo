@@ -54,6 +54,13 @@ export default function ProcessTable({
             </th>
             <th
               scope="col"
+              className="px-4 py-3 text-[11px] font-semibold tracking-wider uppercase"
+              style={{ color: 'var(--text-muted)' }}
+            >
+              Priority
+            </th>
+            <th
+              scope="col"
               className="px-4 py-3 text-right text-[11px] font-semibold tracking-wider uppercase"
               style={{ color: 'var(--text-muted)' }}
             >

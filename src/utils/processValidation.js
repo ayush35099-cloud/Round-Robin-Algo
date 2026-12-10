@@ -1,8 +1,9 @@
 /**
  * Validates process form input and returns normalized values or field-level errors.
+ * Priority is optional for backward compatibility and defaults to 1 (highest).
  */
 export function validateProcessInput(
-  { id, arrivalTime, burstTime },
+  { id, arrivalTime, burstTime, priority },
   existingProcesses = [],
   editingId = null,
 ) {
@@ -38,6 +39,16 @@ export function validateProcessInput(
     errors.burstTime = 'Burst Time must be a positive number greater than 0.';
   }
 
+  let parsedPriority = 1;
+  if (priority !== undefined && String(priority).trim() !== '') {
+    const rawPriority = Number(String(priority).trim());
+    if (!Number.isFinite(rawPriority) || rawPriority < 1) {
+      errors.priority = 'Priority must be a number >= 1 (1 = highest).';
+    } else {
+      parsedPriority = rawPriority;
+    }
+  }
+
   const isValid = Object.keys(errors).length === 0;
 
   return {
@@ -48,6 +59,7 @@ export function validateProcessInput(
           id: trimmedId,
           arrivalTime: parsedArrival,
           burstTime: parsedBurst,
+          priority: parsedPriority,
         }
       : null,
   };
