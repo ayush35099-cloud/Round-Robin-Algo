@@ -42,8 +42,8 @@ export function validateProcessInput(
   let parsedPriority = 1;
   if (priority !== undefined && String(priority).trim() !== '') {
     const rawPriority = Number(String(priority).trim());
-    if (!Number.isFinite(rawPriority) || rawPriority < 1) {
-      errors.priority = 'Priority must be a number >= 1 (1 = highest).';
+    if (!Number.isInteger(rawPriority) || rawPriority < 1) {
+      errors.priority = 'Priority must be a positive integer (1 = highest).';
     } else {
       parsedPriority = rawPriority;
     }

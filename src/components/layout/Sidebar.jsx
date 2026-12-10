@@ -113,14 +113,14 @@ export default function Sidebar({
                   className="font-semibold tracking-wide uppercase"
                   style={{ color: 'var(--text-sidebar)' }}
                 >
-                  Phase 08
+                  Phase 09
                 </span>
               </div>
               <p
                 className="font-serif-heading text-sm italic"
                 style={{ color: 'var(--text-sidebar-muted)' }}
               >
-                Algorithm Comparison
+                Testing &amp; Reliability
               </p>
             </div>
           )}

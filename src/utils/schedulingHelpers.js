@@ -1,9 +1,16 @@
 const PRECISION = 1e9;
 
 /**
- * Normalizes floating-point arithmetic results to avoid IEEE-754 drift.
+ * Normalizes floating-point arithmetic results to avoid IEEE-754 drift
+ * while preserving precision for large numbers.
  */
 export function roundTime(value) {
+  if (typeof value !== 'number' || !Number.isFinite(value)) {
+    return 0;
+  }
+  if (Math.abs(value) >= 1e6) {
+    return value;
+  }
   return Math.round((value + Number.EPSILON) * PRECISION) / PRECISION;
 }
 

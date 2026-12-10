@@ -71,7 +71,6 @@ export default function PlaybackControls({
             <p
               className="font-serif-heading mt-1 text-4xl font-semibold tabular-nums leading-none"
               style={{ color: 'var(--text-heading)' }}
-              aria-live="polite"
             >
               {formatSimulationTime(currentTime)}
             </p>
@@ -248,6 +247,7 @@ export default function PlaybackControls({
 
         {/* Active Segment Info or Completion Banner */}
         <div
+          aria-live="polite"
           className="border px-3.5 py-2 text-xs"
           style={{
             backgroundColor: 'var(--bg-canvas)',

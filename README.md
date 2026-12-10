@@ -5,7 +5,7 @@ An interactive, client-side Operating Systems web application built to simulate 
 - **GitHub Repository:** https://github.com/ayush35099-cloud/Round-Robin-Algo
 - **Live Website:** https://ayush35099-cloud.github.io/Round-Robin-Algo/
 - **Technology Stack:** React 19, Vite 8, JavaScript (ES Modules), Tailwind CSS v4, Lucide React, Node.js Test Runner, GitHub Actions, GitHub Pages
-- **Current Development Status:** **Phase 8 – CPU Scheduling Algorithm Comparison (Completed)**
+- **Current Development Status:** **Phase 9 – Testing, Optimization & Reliability (Completed)**
 
 ---
 
@@ -89,8 +89,15 @@ When multiple processes share a single CPU, non-preemptive execution allows long
 - Workload-driven **Best-Performing Algorithm Insights** and student-friendly algorithm explanations
 - Automatic stale-comparison invalidation whenever processes, priorities, or time quantum change
 
+**Phase 9 – Testing, Optimization & Reliability**
+- Hardened `priority` validation to enforce positive integers (`1 = Highest`) in both form validation and `localStorage` recovery
+- Hardened `roundTime` against non-finite and large numeric values (`>= 1e6`)
+- Extracted shared non-preemptive scheduler base (`nonPreemptiveBase.js`) for SJF and Priority
+- Added React `ErrorBoundary` fallback UI (`ErrorBoundary.jsx`)
+- Added WCAG keyboard accessibility (`:focus-visible` outlines, skip-to-content link, polite live-region announcements)
+- Expanded automated test suite to 31 tests across 7 test files (algorithms, metrics, playback timers, comparison, storage/validation, and integration)
+
 ### Planned Features
-- **Phase 9:** End-to-End Testing & Performance Optimization
 - **Phase 10:** Final Deployment & Academic Documentation Polish
 
 ### Algorithm Assumptions (Phase 8)
@@ -152,12 +159,14 @@ round-robin-scheduler/
 ├── src/
 │   ├── algorithms/
 │   │   ├── fcfs.js
+│   │   ├── nonPreemptiveBase.js
 │   │   ├── priority.js
 │   │   ├── roundRobin.js
 │   │   └── sjf.js
 │   ├── assets/
 │   ├── components/
 │   │   ├── common/
+│   │   │   ├── ErrorBoundary.jsx
 │   │   │   ├── Logo.jsx
 │   │   │   ├── NavigationItem.jsx
 │   │   │   ├── PlaceholderPage.jsx
@@ -218,9 +227,11 @@ round-robin-scheduler/
 ├── tests/
 │   ├── comparison.test.js
 │   ├── ganttColors.test.js
+│   ├── integration.test.js
 │   ├── performanceMetrics.test.js
 │   ├── playback.test.js
-│   └── roundRobin.test.js
+│   ├── roundRobin.test.js
+│   └── storageAndValidation.test.js
 ├── index.html
 ├── package.json
 ├── README.md
@@ -242,14 +253,14 @@ Open the local URL printed by Vite (typically `http://localhost:5173/Round-Robin
 
 ---
 
-## Production Build & Testing
+## Testing & Quality Checks
 
-Run unit tests:
+Run the full automated test suite (Node.js native test runner, 31 tests across 7 files):
 ```bash
 npm test
 ```
 
-Run linter:
+Run the linter (`oxlint`):
 ```bash
 npm run lint
 ```
@@ -258,6 +269,14 @@ Generate the production bundle in `dist/`:
 ```bash
 npm run build
 ```
+
+### Validation Rules & Reliability
+- **Process ID:** Required, trimmed, unique (case-insensitive).
+- **Arrival Time:** Finite non-negative number (`>= 0`).
+- **Burst Time:** Finite positive number (`> 0`).
+- **Priority:** Positive integer (`>= 1`, `1 = Highest`; defaults to `1` for legacy stored data).
+- **Time Quantum:** Finite positive number (`> 0`).
+- **Known Limitations:** Browser testing is verified in Chromium-based webview; standalone Firefox/Safari desktop instances are not installed in this test environment.
 
 ---
 
@@ -296,7 +315,7 @@ This project deploys automatically to **GitHub Pages** via `.github/workflows/de
 - **Phase 6 – Performance Calculations:** COMPLETED
 - **Phase 7 – Interactive Simulation:** COMPLETED
 - **Phase 8 – Performance Analysis:** COMPLETED
-- **Phase 9 – Testing & Optimization:** PLANNED
+- **Phase 9 – Testing & Optimization:** COMPLETED
 - **Phase 10 – Final Deployment & Documentation:** PLANNED
 
 ---

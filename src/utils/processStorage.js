@@ -50,7 +50,7 @@ export function loadProcesses() {
 
       const priority =
         typeof item.priority === 'number' &&
-        Number.isFinite(item.priority) &&
+        Number.isInteger(item.priority) &&
         item.priority >= 1
           ? Number(item.priority)
           : 1;

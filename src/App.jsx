@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import ErrorBoundary from './components/common/ErrorBoundary';
 import DashboardLayout from './components/layout/DashboardLayout';
 import { useComparison } from './hooks/useComparison';
 import { useProcesses } from './hooks/useProcesses';
@@ -67,14 +68,16 @@ export default function App() {
   };
 
   return (
-    <DashboardLayout
-      activeId={activeItem.id}
-      activeTitle={activeItem.label}
-      onSelect={setActiveId}
-      theme={theme}
-      onToggleTheme={toggleTheme}
-    >
-      {renderPage()}
-    </DashboardLayout>
+    <ErrorBoundary onReset={() => setActiveId('dashboard')}>
+      <DashboardLayout
+        activeId={activeItem.id}
+        activeTitle={activeItem.label}
+        onSelect={setActiveId}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      >
+        {renderPage()}
+      </DashboardLayout>
+    </ErrorBoundary>
   );
 }
