@@ -1,125 +1,300 @@
-import { BookOpen, Cpu, Layers, Terminal } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Clock, Cpu, Layers, RotateCw } from 'lucide-react';
 import { NAV_ITEMS } from '../utils/navigation';
 
+const INTRODUCTION_TOPICS = [
+  {
+    index: '01',
+    title: 'What CPU Scheduling Means',
+    body: 'In multitasking operating systems, multiple ready processes contend for a single CPU core. The scheduler decides which process runs next to keep the processor utilized and responsive.',
+  },
+  {
+    index: '02',
+    title: 'What Round Robin Scheduling Is',
+    body: 'Round Robin is a preemptive, fair scheduling algorithm designed for time-sharing systems. Every process receives an equal turn on the CPU in circular FIFO order without starvation.',
+  },
+  {
+    index: '03',
+    title: 'Why Time Quantum Matters',
+    body: 'The time quantum sets the maximum slice a process may execute before preemption. Too small increases context-switch overhead; too large causes Round Robin to behave like First-Come, First-Served.',
+  },
+];
+
+const ALGORITHM_STEPS = [
+  {
+    step: '01',
+    label: 'Enqueue',
+    title: 'Processes enter the ready queue',
+    detail:
+      'Arriving processes are placed at the tail of a circular first-in, first-out ready queue as they become runnable.',
+    icon: Layers,
+  },
+  {
+    step: '02',
+    label: 'Dispatch',
+    title: 'CPU allocates a fixed time quantum',
+    detail:
+      'The scheduler dispatches the front process for at most one time quantum (q) or until it finishes earlier.',
+    icon: Clock,
+  },
+  {
+    step: '03',
+    label: 'Preempt',
+    title: 'Incomplete processes return to the queue',
+    detail:
+      'If remaining burst time exceeds zero when the quantum expires, the process is preempted and appended to the tail.',
+    icon: RotateCw,
+  },
+  {
+    step: '04',
+    label: 'Complete',
+    title: 'Execution continues until all processes finish',
+    detail:
+      'The cycle repeats across remaining processes until the ready queue is empty and every process completes.',
+    icon: Cpu,
+  },
+];
+
 /**
- * Phase 1 landing dashboard presenting project purpose and architecture overview.
+ * Phase 2 editorial dashboard homepage.
  */
 export default function Dashboard({ onNavigate }) {
-  const upcomingModules = NAV_ITEMS.filter((item) => !item.isImplemented);
+  const moduleLinks = NAV_ITEMS.filter((item) => !item.isImplemented);
 
   return (
-    <div className="space-y-6">
-      <section className="rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-6 sm:p-8">
-        <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-400">
-          <Cpu className="h-3.5 w-3.5" />
-          <span>Operating Systems · CPU Scheduling</span>
-        </div>
-
-        <h2 className="mt-4 text-2xl font-semibold tracking-tight text-zinc-100 sm:text-3xl">
-          Round Robin CPU Scheduling Simulator
-        </h2>
-
-        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400 sm:text-base">
-          An interactive web-based simulator designed for Operating Systems
-          study. This application will model preemptive Round Robin CPU
-          scheduling—allowing you to define processes, adjust time quantum
-          values, inspect Gantt chart execution, and analyze turnaround and
-          waiting times.
+    <div className="space-y-14 pb-8">
+      {/* Welcome Section */}
+      <section
+        className="border-b pb-10"
+        style={{ borderColor: 'var(--border-subtle)' }}
+      >
+        <p
+          className="font-serif-accent text-sm italic tracking-wide sm:text-base"
+          style={{ color: 'var(--text-muted)' }}
+        >
+          Operating Systems · Preemptive Time-Sharing Simulator
         </p>
 
-        <div className="mt-6 flex flex-wrap items-center gap-3 text-xs text-zinc-400">
-          <span className="rounded-md border border-zinc-800 bg-zinc-950 px-3 py-1.5">
-            Status: <strong className="text-zinc-200">Phase 1 Foundation</strong>
-          </span>
-          <span className="rounded-md border border-zinc-800 bg-zinc-950 px-3 py-1.5">
-            Runtime: <strong className="text-zinc-200">Client-Side SPA</strong>
-          </span>
-          <span className="rounded-md border border-zinc-800 bg-zinc-950 px-3 py-1.5">
-            Deployment: <strong className="text-zinc-200">GitHub Pages</strong>
-          </span>
+        <h1
+          className="font-display mt-3 text-4xl font-bold tracking-tight uppercase leading-[0.95] sm:text-6xl lg:text-7xl"
+          style={{ color: 'var(--text-primary)' }}
+        >
+          CPU SCHEDULING,
+          <br />
+          REIMAGINED.
+        </h1>
+
+        <div className="mt-6 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <p
+            className="max-w-xl text-sm leading-relaxed sm:text-base"
+            style={{ color: 'var(--text-secondary)' }}
+          >
+            Explore how Round Robin scheduling distributes CPU time fairly
+            across competing processes.
+          </p>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('scheduler')}
+            className="theme-transition inline-flex w-fit items-center gap-2.5 border px-5 py-2.5 text-xs font-semibold tracking-widest uppercase cursor-pointer"
+            style={{
+              backgroundColor: 'var(--bg-accent)',
+              borderColor: 'var(--border-strong)',
+              color: 'var(--text-on-accent)',
+            }}
+          >
+            <span>Explore Scheduler</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </button>
         </div>
       </section>
 
-      <section className="grid gap-4 md:grid-cols-3">
-        <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950 text-emerald-400">
-            <BookOpen className="h-4 w-4" />
-          </div>
-          <h3 className="mt-4 text-sm font-semibold text-zinc-100">
-            Academic Purpose
-          </h3>
-          <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">
-            Demonstrates time-sharing CPU allocation, ready queue rotation, and
-            how time quantum selection impacts context switching and latency.
-          </p>
+      {/* Project Introduction */}
+      <section aria-labelledby="intro-heading">
+        <div className="mb-6 flex items-baseline justify-between gap-4">
+          <h2
+            id="intro-heading"
+            className="font-display text-xl font-semibold tracking-wider uppercase sm:text-2xl"
+            style={{ color: 'var(--text-primary)' }}
+          >
+            Foundations
+          </h2>
+          <span
+            className="font-serif-accent text-sm italic"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            Core concepts
+          </span>
         </div>
 
-        <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950 text-emerald-400">
-            <Layers className="h-4 w-4" />
-          </div>
-          <h3 className="mt-4 text-sm font-semibold text-zinc-100">
-            Frontend Architecture
-          </h3>
-          <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">
-            Built with React, Vite, Tailwind CSS, and Lucide React using a
-            modular layout prepared for incremental phase-by-phase delivery.
-          </p>
-        </div>
-
-        <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950 text-emerald-400">
-            <Terminal className="h-4 w-4" />
-          </div>
-          <h3 className="mt-4 text-sm font-semibold text-zinc-100">
-            Current Scope
-          </h3>
-          <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">
-            Phase 1 establishes the project structure, responsive dashboard
-            shell, and automated GitHub Pages deployment pipeline.
-          </p>
+        <div
+          className="grid gap-8 border-t pt-8 md:grid-cols-3"
+          style={{ borderColor: 'var(--border-subtle)' }}
+        >
+          {INTRODUCTION_TOPICS.map((topic) => (
+            <article key={topic.index} className="space-y-2.5">
+              <span
+                className="font-display block text-xs font-semibold tracking-[0.2em]"
+                style={{ color: 'var(--text-muted)' }}
+              >
+                {topic.index}
+              </span>
+              <h3
+                className="text-base font-semibold tracking-tight"
+                style={{ color: 'var(--text-primary)' }}
+              >
+                {topic.title}
+              </h3>
+              <p
+                className="text-sm leading-relaxed"
+                style={{ color: 'var(--text-muted)' }}
+              >
+                {topic.body}
+              </p>
+            </article>
+          ))}
         </div>
       </section>
 
-      <section className="rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-6">
-        <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-          <div>
-            <h3 className="text-sm font-semibold text-zinc-100">
-              Planned Simulator Modules
-            </h3>
-            <p className="mt-0.5 text-xs text-zinc-400">
-              Placeholder workspace sections to be implemented in upcoming
-              phases.
-            </p>
-          </div>
+      {/* Algorithm Overview */}
+      <section aria-labelledby="algorithm-heading">
+        <div className="mb-6 flex items-baseline justify-between gap-4">
+          <h2
+            id="algorithm-heading"
+            className="font-display text-xl font-semibold tracking-wider uppercase sm:text-2xl"
+            style={{ color: 'var(--text-primary)' }}
+          >
+            Algorithm Cycle
+          </h2>
+          <span
+            className="font-serif-accent text-sm italic"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            Four-stage execution loop
+          </span>
         </div>
 
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          {upcomingModules.map((module) => {
+        <div
+          className="grid border sm:grid-cols-2 lg:grid-cols-4"
+          style={{
+            borderColor: 'var(--border-subtle)',
+            backgroundColor: 'var(--bg-surface)',
+          }}
+        >
+          {ALGORITHM_STEPS.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.step}
+                className={`flex flex-col justify-between p-6 ${
+                  idx < ALGORITHM_STEPS.length - 1
+                    ? 'border-b sm:border-b-0 lg:border-r'
+                    : ''
+                } ${idx < 2 ? 'sm:border-b lg:border-b-0' : ''} ${
+                  idx % 2 === 0 ? 'sm:border-r' : 'lg:border-r-0'
+                }`}
+                style={{ borderColor: 'var(--border-subtle)' }}
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span
+                      className="font-display text-xs font-semibold tracking-[0.2em] uppercase"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      Step {item.step} · {item.label}
+                    </span>
+                    <Icon
+                      className="h-4 w-4"
+                      style={{ color: 'var(--text-muted)' }}
+                    />
+                  </div>
+
+                  <h3
+                    className="mt-5 text-sm font-semibold leading-snug"
+                    style={{ color: 'var(--text-primary)' }}
+                  >
+                    {item.title}
+                  </h3>
+                  <p
+                    className="mt-2 text-xs leading-relaxed"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    {item.detail}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Project Navigation */}
+      <section aria-labelledby="modules-heading">
+        <div className="mb-6 flex items-baseline justify-between gap-4">
+          <h2
+            id="modules-heading"
+            className="font-display text-xl font-semibold tracking-wider uppercase sm:text-2xl"
+            style={{ color: 'var(--text-primary)' }}
+          >
+            Simulator Modules
+          </h2>
+          <span
+            className="font-serif-accent text-sm italic"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            Upcoming workspace views
+          </span>
+        </div>
+
+        <div
+          className="divide-y border-t border-b"
+          style={{ borderColor: 'var(--border-subtle)' }}
+        >
+          {moduleLinks.map((module) => {
             const Icon = module.icon;
             return (
               <button
                 key={module.id}
                 type="button"
                 onClick={() => onNavigate(module.id)}
-                className="flex items-start gap-3 rounded-lg border border-zinc-800/80 bg-zinc-950/70 p-4 text-left transition-colors hover:border-emerald-500/40 hover:bg-zinc-900/80"
+                className="theme-transition group flex w-full items-center justify-between gap-4 py-4 px-2 text-left cursor-pointer hover:px-3"
+                style={{ borderColor: 'var(--border-subtle)' }}
               >
-                <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-zinc-800 bg-zinc-900 text-zinc-400">
-                  <Icon className="h-4 w-4" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-medium text-zinc-200">
-                      {module.label}
-                    </span>
-                    <span className="rounded border border-zinc-800 bg-zinc-900 px-1.5 py-0.5 text-[10px] font-medium text-zinc-500">
-                      Planned
-                    </span>
+                <div className="flex min-w-0 items-start gap-4 sm:items-center">
+                  <Icon
+                    className="mt-0.5 h-4 w-4 shrink-0 sm:mt-0"
+                    style={{ color: 'var(--text-muted)' }}
+                  />
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-3">
+                      <span
+                        className="text-sm font-semibold tracking-tight"
+                        style={{ color: 'var(--text-primary)' }}
+                      >
+                        {module.label}
+                      </span>
+                      <span
+                        className="border px-1.5 py-0.5 text-[10px] font-medium tracking-wider uppercase"
+                        style={{
+                          borderColor: 'var(--border-subtle)',
+                          color: 'var(--text-muted)',
+                        }}
+                      >
+                        {module.phaseLabel}
+                      </span>
+                    </div>
+                    <p
+                      className="mt-0.5 truncate text-xs"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      {module.description}
+                    </p>
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-zinc-400">
-                    {module.description}
-                  </p>
                 </div>
+
+                <ArrowUpRight
+                  className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  style={{ color: 'var(--text-muted)' }}
+                />
               </button>
             );
           })}

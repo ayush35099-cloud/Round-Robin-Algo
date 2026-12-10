@@ -12,34 +12,44 @@ export const NAV_ITEMS = [
     label: 'Dashboard',
     icon: LayoutDashboard,
     isImplemented: true,
-    description: 'Project overview, architecture status, and phase roadmap.',
+    phaseLabel: 'Active',
+    description:
+      'Editorial overview of Round Robin scheduling mechanics and module roadmap.',
   },
   {
     id: 'process-manager',
     label: 'Process Manager',
     icon: ListChecks,
     isImplemented: false,
-    description: 'Configure processes with arrival time and burst time.',
+    phaseLabel: 'Phase 3',
+    description:
+      'Define and organize competing processes with arrival time and CPU burst length.',
   },
   {
     id: 'scheduler',
     label: 'Scheduler',
     icon: Cpu,
     isImplemented: false,
-    description: 'Set time quantum and execute the Round Robin algorithm.',
+    phaseLabel: 'Phase 4',
+    description:
+      'Configure the time quantum and execute step-by-step Round Robin allocation.',
   },
   {
     id: 'gantt-chart',
     label: 'Gantt Chart',
     icon: Activity,
     isImplemented: false,
-    description: 'Inspect CPU execution timeline and context switches.',
+    phaseLabel: 'Phase 5',
+    description:
+      'Inspect chronological CPU execution intervals, idle gaps, and context switches.',
   },
   {
     id: 'performance-analysis',
     label: 'Performance Analysis',
     icon: BarChart3,
     isImplemented: false,
-    description: 'Compare waiting time, turnaround time, and quantum values.',
+    phaseLabel: 'Phase 6',
+    description:
+      'Evaluate waiting time, turnaround time, and sensitivity across time quanta.',
   },
 ];
