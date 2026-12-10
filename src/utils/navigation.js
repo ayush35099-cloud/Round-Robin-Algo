@@ -47,8 +47,8 @@ export const NAV_ITEMS = [
     id: 'performance-analysis',
     label: 'Performance Analysis',
     icon: BarChart3,
-    isImplemented: false,
-    phaseLabel: 'Phase 6',
+    isImplemented: true,
+    phaseLabel: 'Active',
     description:
       'Evaluate waiting time, turnaround time, and sensitivity across time quanta.',
   },

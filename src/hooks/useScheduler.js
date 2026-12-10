@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { runRoundRobin } from '../algorithms/roundRobin';
 import {
   validateProcessesForScheduling,
@@ -7,12 +7,23 @@ import {
 
 /**
  * Manages Round Robin simulation state, quantum validation, and results.
+ * Automatically invalidates stale results if processes or time quantum change.
  */
 export function useScheduler(processes) {
   const [timeQuantumInput, setTimeQuantumInput] = useState('2');
   const [quantumError, setQuantumError] = useState(null);
   const [simulationError, setSimulationError] = useState(null);
-  const [result, setResult] = useState(null);
+  const [simulationRecord, setSimulationRecord] = useState(null);
+
+  const currentSignature = useMemo(
+    () => JSON.stringify({ processes, timeQuantumInput }),
+    [processes, timeQuantumInput],
+  );
+
+  const result =
+    simulationRecord && simulationRecord.signature === currentSignature
+      ? simulationRecord.output
+      : null;
 
   const updateTimeQuantum = useCallback((value) => {
     setTimeQuantumInput(value);
@@ -24,7 +35,7 @@ export function useScheduler(processes) {
     const processCheck = validateProcessesForScheduling(processes);
     if (!processCheck.isValid) {
       setSimulationError(processCheck.error);
-      setResult(null);
+      setSimulationRecord(null);
       return false;
     }
 
@@ -32,7 +43,7 @@ export function useScheduler(processes) {
     if (!quantumCheck.isValid) {
       setQuantumError(quantumCheck.error);
       setSimulationError(null);
-      setResult(null);
+      setSimulationRecord(null);
       return false;
     }
 
@@ -40,17 +51,20 @@ export function useScheduler(processes) {
       const output = runRoundRobin(processes, quantumCheck.value);
       setQuantumError(null);
       setSimulationError(null);
-      setResult(output);
+      setSimulationRecord({
+        output,
+        signature: currentSignature,
+      });
       return true;
     } catch (error) {
       setSimulationError(error.message || 'Unable to run simulation.');
-      setResult(null);
+      setSimulationRecord(null);
       return false;
     }
-  }, [processes, timeQuantumInput]);
+  }, [currentSignature, processes, timeQuantumInput]);
 
   const resetResults = useCallback(() => {
-    setResult(null);
+    setSimulationRecord(null);
     setQuantumError(null);
     setSimulationError(null);
   }, []);

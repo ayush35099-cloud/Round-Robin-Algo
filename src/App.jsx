@@ -20,8 +20,6 @@ export default function App() {
     NAV_ITEMS.find((item) => item.id === activeId) ?? NAV_ITEMS[0];
 
   const renderPage = () => {
-    const goHome = () => setActiveId('dashboard');
-
     switch (activeItem.id) {
       case 'process-manager':
         return (
@@ -46,7 +44,12 @@ export default function App() {
           />
         );
       case 'performance-analysis':
-        return <PerformanceAnalysis onBack={goHome} />;
+        return (
+          <PerformanceAnalysis
+            result={schedulerState.result}
+            onNavigate={setActiveId}
+          />
+        );
       default:
         return <Dashboard onNavigate={setActiveId} />;
     }

@@ -5,7 +5,7 @@ An interactive, client-side Operating Systems web application built to simulate 
 - **GitHub Repository:** https://github.com/ayush35099-cloud/Round-Robin-Algo
 - **Live Website:** https://ayush35099-cloud.github.io/Round-Robin-Algo/
 - **Technology Stack:** React 19, Vite 8, JavaScript (ES Modules), Tailwind CSS v4, Lucide React, Node.js Test Runner, GitHub Actions, GitHub Pages
-- **Current Development Status:** **Phase 5 – Gantt Chart Visualization (Completed)**
+- **Current Development Status:** **Phase 6 – Performance Metrics & Analysis (Completed)**
 
 ---
 
@@ -66,8 +66,15 @@ When multiple processes share a single CPU, non-preemptive execution allows long
 - Interactive segment hover/tap inspection and chronological Timeline Details table (`Segment | Process | Start | End | Duration`)
 - Shared application state preserving results between Scheduler and Gantt Chart views
 
+**Phase 6 – Performance Metrics & Analysis**
+- Pure metrics calculation utility (`calculatePerformanceMetrics`) consuming actual `runRoundRobin` output
+- Per-process **Completion Time (CT)**, **Turnaround Time (TAT = CT − AT)**, and **Waiting Time (WT = TAT − BT)** table with highlighted Average row
+- **CPU Utilization** (`(CPU Busy Time / Total Elapsed Time) × 100`) with busy/idle/elapsed breakdown and progress bar
+- **Throughput** (`Completed Processes / Total Elapsed Time` in processes per time unit)
+- **Understanding Performance Metrics** section with student-friendly definitions and formulas
+- Automatic stale-result invalidation whenever processes or time quantum change
+
 ### Planned Features
-- **Phase 6:** Per-Process Waiting Time & Turnaround Time Calculations
 - **Phase 7:** Step-by-Step Interactive Simulation Controls
 - **Phase 8:** Multi-Quantum Performance Analysis & Comparison
 - **Phase 9:** End-to-End Testing & Performance Optimization
@@ -140,6 +147,11 @@ round-robin-scheduler/
 │   │   │   ├── DashboardLayout.jsx
 │   │   │   ├── Header.jsx
 │   │   │   └── Sidebar.jsx
+│   │   ├── performance/
+│   │   │   ├── MetricExplanations.jsx
+│   │   │   ├── PerformanceSummary.jsx
+│   │   │   ├── ProcessMetricsTable.jsx
+│   │   │   └── UtilizationAndThroughput.jsx
 │   │   └── process/
 │   │       ├── DeleteConfirmation.jsx
 │   │       ├── EmptyProcessState.jsx
@@ -161,6 +173,7 @@ round-robin-scheduler/
 │   ├── utils/
 │   │   ├── ganttColors.js
 │   │   ├── navigation.js
+│   │   ├── performanceMetrics.js
 │   │   ├── processStorage.js
 │   │   ├── processValidation.js
 │   │   └── schedulingHelpers.js
@@ -168,6 +181,7 @@ round-robin-scheduler/
 │   └── main.jsx
 ├── tests/
 │   ├── ganttColors.test.js
+│   ├── performanceMetrics.test.js
 │   └── roundRobin.test.js
 ├── index.html
 ├── package.json
@@ -229,6 +243,7 @@ This project deploys automatically to **GitHub Pages** via `.github/workflows/de
 5. Configure a positive **Time Quantum** (default `2`).
 6. Click **Run Simulation** to execute the Round Robin algorithm.
 7. Review the **Simulation Summary**, then click **View Gantt Chart** (or open **Gantt Chart** in the sidebar) to inspect the proportional CPU Execution Timeline, timestamps, and segment details.
+8. Open **Performance Analysis** in the sidebar to review per-process CT, TAT, WT, averages, CPU Utilization, Throughput, and metric formulas.
 
 ---
 
@@ -239,7 +254,7 @@ This project deploys automatically to **GitHub Pages** via `.github/workflows/de
 - **Phase 3 – Process Management:** COMPLETED
 - **Phase 4 – Round Robin Algorithm:** COMPLETED
 - **Phase 5 – Gantt Chart Visualization:** COMPLETED
-- **Phase 6 – Performance Calculations:** PLANNED
+- **Phase 6 – Performance Calculations:** COMPLETED
 - **Phase 7 – Interactive Simulation:** PLANNED
 - **Phase 8 – Performance Analysis:** PLANNED
 - **Phase 9 – Testing & Optimization:** PLANNED
@@ -254,6 +269,13 @@ This project deploys automatically to **GitHub Pages** via `.github/workflows/de
 - **Time Slicing:** Observing how Time Quantum selection governs preemption frequency and context switches.
 - **Process Management:** Validating, persisting, and decoupling process input state from scheduling logic.
 - **Algorithm Simulation:** Building a pure, unit-tested scheduling engine independent of UI state.
+
+---
+
+## Team Members
+
+1. Ayush Anjan Choudhary
+2. Harsh Kumawat
 
 ---
 
