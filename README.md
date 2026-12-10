@@ -4,13 +4,11 @@ An interactive Operating Systems web application built to simulate and visualize
 
 ## Current Development Phase
 
-**Phase 1 – Project Setup & Dashboard Foundation**
+**Phase 2 – Editorial UI Design & Layout**
 
-Phase 1 establishes:
-- React + Vite + Tailwind CSS + Lucide React project structure
-- Responsive dark-mode developer dashboard shell
-- Placeholder navigation for upcoming simulator modules
-- Automated GitHub Pages deployment via GitHub Actions
+Completed so far:
+- **Phase 1:** React + Vite + Tailwind CSS v4 + Lucide React project structure and automated GitHub Pages workflow (`.github/workflows/deploy.yml`)
+- **Phase 2:** Deep Crimson Burgundy & Warm Ivory Cream design system, dark/light theme toggle with `localStorage` persistence, responsive sidebar & header, redesigned Dashboard, and dedicated placeholder pages
 
 ## Technology Stack
 
@@ -51,9 +49,9 @@ Deployment is automated using `.github/workflows/deploy.yml`:
 2. In your GitHub repository settings, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
 3. The workflow builds the `dist/` directory and deploys it to GitHub Pages.
 
-Ensure `base` in `vite.config.js` matches your GitHub repository name (`/<repo-name>/`).
+`base` in `vite.config.js` is configured as `/Round-Robin-Algo/`.
 
 ## Links
 
-- **GitHub Repository:** _Pending repository setup_
-- **Live Website:** _Pending verified GitHub Pages deployment_
+- **GitHub Repository:** https://github.com/ayush35099-cloud/Round-Robin-Algo.git
+- **Live Website:** https://ayush35099-cloud.github.io/Round-Robin-Algo/

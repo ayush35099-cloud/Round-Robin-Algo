@@ -4,6 +4,6 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/round-robin-scheduler/',
+  base: '/Round-Robin-Algo/',
   plugins: [react(), tailwindcss()],
 })
