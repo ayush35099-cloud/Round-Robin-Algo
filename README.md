@@ -5,7 +5,7 @@ An interactive, client-side Operating Systems web application built to simulate 
 - **GitHub Repository:** https://github.com/ayush35099-cloud/Round-Robin-Algo
 - **Live Website:** https://ayush35099-cloud.github.io/Round-Robin-Algo/
 - **Technology Stack:** React 19, Vite 8, JavaScript (ES Modules), Tailwind CSS v4, Lucide React, Node.js Test Runner, GitHub Actions, GitHub Pages
-- **Current Development Status:** **Phase 4 – Round Robin Scheduling Algorithm (Completed)**
+- **Current Development Status:** **Phase 5 – Gantt Chart Visualization (Completed)**
 
 ---
 
@@ -59,8 +59,14 @@ When multiple processes share a single CPU, non-preemptive execution allows long
 - Scheduler page displaying Process Manager inputs, configurable Time Quantum (`q > 0`), simulation summary metrics (total processes, simulation time, CPU busy time, CPU idle time, context switches), and chronological execution timeline preview
 - Automated unit test suite (`tests/roundRobin.test.js`) using Node's built-in test runner
 
+**Phase 5 – Gantt Chart Visualization**
+- Proportional horizontal Gantt Chart (`CPU Execution Timeline`) driven directly by `runRoundRobin` output
+- Deterministic process colour mapping harmonizing with Sandy White and Deep Olive, plus a dedicated Process & CPU Idle legend
+- Visually distinct `CPU IDLE` hatched blocks and aligned boundary timestamp markers
+- Interactive segment hover/tap inspection and chronological Timeline Details table (`Segment | Process | Start | End | Duration`)
+- Shared application state preserving results between Scheduler and Gantt Chart views
+
 ### Planned Features
-- **Phase 5:** Interactive Gantt Chart Visualization
 - **Phase 6:** Per-Process Waiting Time & Turnaround Time Calculations
 - **Phase 7:** Step-by-Step Interactive Simulation Controls
 - **Phase 8:** Multi-Quantum Performance Analysis & Comparison
@@ -126,6 +132,10 @@ round-robin-scheduler/
 │   │   │   ├── NavigationItem.jsx
 │   │   │   ├── PlaceholderPage.jsx
 │   │   │   └── ThemeToggle.jsx
+│   │   ├── gantt/
+│   │   │   ├── HorizontalGanttChart.jsx
+│   │   │   ├── ProcessLegend.jsx
+│   │   │   └── TimelineTable.jsx
 │   │   ├── layout/
 │   │   │   ├── DashboardLayout.jsx
 │   │   │   ├── Header.jsx
@@ -149,6 +159,7 @@ round-robin-scheduler/
 │   ├── styles/
 │   │   └── index.css
 │   ├── utils/
+│   │   ├── ganttColors.js
 │   │   ├── navigation.js
 │   │   ├── processStorage.js
 │   │   ├── processValidation.js
@@ -156,6 +167,7 @@ round-robin-scheduler/
 │   ├── App.jsx
 │   └── main.jsx
 ├── tests/
+│   ├── ganttColors.test.js
 │   └── roundRobin.test.js
 ├── index.html
 ├── package.json
@@ -216,7 +228,7 @@ This project deploys automatically to **GitHub Pages** via `.github/workflows/de
 4. Open **Scheduler** from the sidebar or the **Go to Scheduler** button.
 5. Configure a positive **Time Quantum** (default `2`).
 6. Click **Run Simulation** to execute the Round Robin algorithm.
-7. Review the **Simulation Summary** and chronological **Execution Timeline**.
+7. Review the **Simulation Summary**, then click **View Gantt Chart** (or open **Gantt Chart** in the sidebar) to inspect the proportional CPU Execution Timeline, timestamps, and segment details.
 
 ---
 
@@ -226,7 +238,7 @@ This project deploys automatically to **GitHub Pages** via `.github/workflows/de
 - **Phase 2 – UI Design & Layout:** COMPLETED
 - **Phase 3 – Process Management:** COMPLETED
 - **Phase 4 – Round Robin Algorithm:** COMPLETED
-- **Phase 5 – Gantt Chart Visualization:** PLANNED
+- **Phase 5 – Gantt Chart Visualization:** COMPLETED
 - **Phase 6 – Performance Calculations:** PLANNED
 - **Phase 7 – Interactive Simulation:** PLANNED
 - **Phase 8 – Performance Analysis:** PLANNED

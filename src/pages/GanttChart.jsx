@@ -1,15 +1,188 @@
-import { Activity } from 'lucide-react';
-import PlaceholderPage from '../components/common/PlaceholderPage';
+import { Activity, ArrowRight } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import HorizontalGanttChart from '../components/gantt/HorizontalGanttChart';
+import ProcessLegend from '../components/gantt/ProcessLegend';
+import TimelineTable from '../components/gantt/TimelineTable';
+import { buildProcessColorMap } from '../utils/ganttColors';
 
-export default function GanttChart({ onBack }) {
+/**
+ * Phase 5 Gantt Chart visualization page consuming actual Round Robin timeline results.
+ */
+export default function GanttChart({ result, onNavigate }) {
+  const [activeIndex, setActiveIndex] = useState(null);
+
+  const hasValidResult = Boolean(
+    result &&
+      Array.isArray(result.timeline) &&
+      result.timeline.length > 0 &&
+      result.summary &&
+      result.summary.totalSimulationTime > 0,
+  );
+
+  const { colorMap, legendItems, hasIdle } = useMemo(
+    () => buildProcessColorMap(hasValidResult ? result.timeline : []),
+    [hasValidResult, result],
+  );
+
   return (
-    <PlaceholderPage
-      icon={Activity}
-      title="Gantt Chart"
-      phaseLabel="Phase 5"
-      summary="Visualize chronological CPU allocation slices, preemption boundaries, and idle intervals on an interactive timeline."
-      scopeNote="This workspace is reserved for Phase 5. Timeline rendering will be connected once the scheduling engine is implemented."
-      onBack={onBack}
-    />
+    <div className="space-y-10 pb-8">
+      {/* A. Chart Header */}
+      <section
+        className="flex flex-col justify-between gap-6 border-b pb-8 lg:flex-row lg:items-end"
+        style={{ borderColor: 'var(--border-subtle)' }}
+      >
+        <div>
+          <p
+            className="text-xs font-medium tracking-[0.2em] uppercase"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            Phase 05 · Timeline Visualization
+          </p>
+          <h1
+            className="font-serif-heading mt-2 text-4xl font-semibold tracking-tight sm:text-5xl"
+            style={{ color: 'var(--text-heading)' }}
+          >
+            CPU Execution Timeline
+          </h1>
+          <p
+            className="mt-3 max-w-2xl text-sm leading-relaxed sm:text-base"
+            style={{ color: 'var(--text-primary)' }}
+          >
+            Visualize how the CPU distributes processing time across processes
+            using the Round Robin scheduling algorithm.
+          </p>
+        </div>
+
+        {hasValidResult && (
+          <div
+            className="grid shrink-0 grid-cols-3 border"
+            style={{
+              backgroundColor: 'var(--bg-surface)',
+              borderColor: 'var(--border-subtle)',
+            }}
+          >
+            <div
+              className="border-r px-4 py-2.5"
+              style={{ borderColor: 'var(--border-subtle)' }}
+            >
+              <span
+                className="block text-[10px] font-semibold tracking-wider uppercase"
+                style={{ color: 'var(--text-muted)' }}
+              >
+                Quantum
+              </span>
+              <span
+                className="font-serif-heading mt-0.5 block text-xl font-semibold tabular-nums"
+                style={{ color: 'var(--text-heading)' }}
+              >
+                {result.summary.timeQuantum}
+              </span>
+            </div>
+
+            <div
+              className="border-r px-4 py-2.5"
+              style={{ borderColor: 'var(--border-subtle)' }}
+            >
+              <span
+                className="block text-[10px] font-semibold tracking-wider uppercase"
+                style={{ color: 'var(--text-muted)' }}
+              >
+                Segments
+              </span>
+              <span
+                className="font-serif-heading mt-0.5 block text-xl font-semibold tabular-nums"
+                style={{ color: 'var(--text-heading)' }}
+              >
+                {result.timeline.length}
+              </span>
+            </div>
+
+            <div className="px-4 py-2.5">
+              <span
+                className="block text-[10px] font-semibold tracking-wider uppercase"
+                style={{ color: 'var(--text-muted)' }}
+              >
+                Duration
+              </span>
+              <span
+                className="font-serif-heading mt-0.5 block text-xl font-semibold tabular-nums"
+                style={{ color: 'var(--text-heading)' }}
+              >
+                {result.summary.totalSimulationTime}
+              </span>
+            </div>
+          </div>
+        )}
+      </section>
+
+      {!hasValidResult ? (
+        <section
+          className="border p-10 text-center"
+          style={{
+            backgroundColor: 'var(--bg-surface)',
+            borderColor: 'var(--border-subtle)',
+          }}
+        >
+          <div
+            className="mx-auto flex h-10 w-10 items-center justify-center border"
+            style={{
+              backgroundColor: 'var(--bg-canvas)',
+              borderColor: 'var(--border-subtle)',
+              color: 'var(--text-heading)',
+            }}
+          >
+            <Activity className="h-5 w-5" />
+          </div>
+
+          <h2
+            className="font-serif-heading mt-4 text-2xl font-semibold"
+            style={{ color: 'var(--text-heading)' }}
+          >
+            No scheduling results available.
+          </h2>
+
+          <p
+            className="mx-auto mt-2 max-w-md text-sm leading-relaxed"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            Configure a time quantum and run a Round Robin simulation in the
+            Scheduler to generate the CPU execution Gantt chart.
+          </p>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('scheduler')}
+            className="theme-transition mt-6 inline-flex items-center gap-2 border px-5 py-2.5 text-xs font-semibold tracking-widest uppercase cursor-pointer"
+            style={{
+              backgroundColor: 'var(--bg-accent)',
+              borderColor: 'var(--border-strong)',
+              color: 'var(--text-on-accent)',
+            }}
+          >
+            <span>Open Scheduler</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        </section>
+      ) : (
+        <div className="space-y-8">
+          <ProcessLegend legendItems={legendItems} hasIdle={hasIdle} />
+
+          <HorizontalGanttChart
+            timeline={result.timeline}
+            totalDuration={result.summary.totalSimulationTime}
+            colorMap={colorMap}
+            activeIndex={activeIndex}
+            onSelectSegment={setActiveIndex}
+          />
+
+          <TimelineTable
+            timeline={result.timeline}
+            colorMap={colorMap}
+            activeIndex={activeIndex}
+            onSelectSegment={setActiveIndex}
+          />
+        </div>
+      )}
+    </div>
   );
 }

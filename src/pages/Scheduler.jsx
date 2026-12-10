@@ -1,12 +1,9 @@
 import { ArrowRight, Clock, Cpu, ListChecks, Play, RotateCcw } from 'lucide-react';
-import { useProcesses } from '../hooks/useProcesses';
-import { useScheduler } from '../hooks/useScheduler';
 
 /**
  * Phase 4 Round Robin Scheduler page.
  */
-export default function Scheduler({ onNavigate }) {
-  const { processes } = useProcesses();
+export default function Scheduler({ processes, schedulerState, onNavigate }) {
   const {
     timeQuantumInput,
     quantumError,
@@ -15,7 +12,7 @@ export default function Scheduler({ onNavigate }) {
     updateTimeQuantum,
     runSimulation,
     resetResults,
-  } = useScheduler(processes);
+  } = schedulerState;
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -410,25 +407,41 @@ export default function Scheduler({ onNavigate }) {
               </span>
             </div>
 
-            <div
-              className="border p-4 text-xs"
-              style={{
-                backgroundColor: 'var(--bg-surface)',
-                borderColor: 'var(--border-subtle)',
-              }}
-            >
-              <span
-                className="font-semibold tracking-wider uppercase"
-                style={{ color: 'var(--text-muted)' }}
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div
+                className="flex-1 border p-4 text-xs"
+                style={{
+                  backgroundColor: 'var(--bg-surface)',
+                  borderColor: 'var(--border-subtle)',
+                }}
               >
-                Execution Sequence:{' '}
-              </span>
-              <span
-                className="font-medium"
-                style={{ color: 'var(--text-heading)' }}
+                <span
+                  className="font-semibold tracking-wider uppercase"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  Execution Sequence:{' '}
+                </span>
+                <span
+                  className="font-medium"
+                  style={{ color: 'var(--text-heading)' }}
+                >
+                  {result.executionSequence.join(' → ')}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('gantt-chart')}
+                className="theme-transition inline-flex shrink-0 items-center gap-2 border px-4 py-3.5 text-xs font-semibold tracking-widest uppercase cursor-pointer"
+                style={{
+                  backgroundColor: 'var(--bg-accent)',
+                  borderColor: 'var(--border-strong)',
+                  color: 'var(--text-on-accent)',
+                }}
               >
-                {result.executionSequence.join(' → ')}
-              </span>
+                <span>View Gantt Chart</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
             </div>
 
             <div

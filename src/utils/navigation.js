@@ -38,8 +38,8 @@ export const NAV_ITEMS = [
     id: 'gantt-chart',
     label: 'Gantt Chart',
     icon: Activity,
-    isImplemented: false,
-    phaseLabel: 'Phase 5',
+    isImplemented: true,
+    phaseLabel: 'Active',
     description:
       'Inspect chronological CPU execution intervals, idle gaps, and context switches.',
   },

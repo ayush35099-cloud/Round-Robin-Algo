@@ -3,19 +3,18 @@ import { useState } from 'react';
 import DeleteConfirmation from '../components/process/DeleteConfirmation';
 import ProcessForm from '../components/process/ProcessForm';
 import ProcessTable from '../components/process/ProcessTable';
-import { useProcesses } from '../hooks/useProcesses';
 
 /**
  * Phase 3 Process Management page.
  */
-export default function ProcessManager({ onNavigate }) {
+export default function ProcessManager({ processState, onNavigate }) {
   const {
     processes,
     addProcess,
     updateProcess,
     deleteProcess,
     clearProcesses,
-  } = useProcesses();
+  } = processState;
 
   const [editingProcess, setEditingProcess] = useState(null);
   const [confirmingClear, setConfirmingClear] = useState(false);
