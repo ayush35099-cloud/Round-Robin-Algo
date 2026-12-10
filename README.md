@@ -1,14 +1,73 @@
 # Round Robin CPU Scheduling Simulator
 
-An interactive Operating Systems web application built to simulate and visualize the preemptive Round Robin CPU scheduling algorithm.
+An interactive, client-side Operating Systems web application built to simulate and explore the preemptive **Round Robin (RR)** CPU scheduling algorithm.
 
-## Current Development Phase
+- **GitHub Repository:** https://github.com/ayush35099-cloud/Round-Robin-Algo
+- **Live Website:** https://ayush35099-cloud.github.io/Round-Robin-Algo/
+- **Technology Stack:** React 19, Vite 8, JavaScript (ES Modules), Tailwind CSS v4, Lucide React, Node.js Test Runner, GitHub Actions, GitHub Pages
+- **Current Development Status:** **Phase 4 – Round Robin Scheduling Algorithm (Completed)**
 
-**Phase 2 – Editorial UI Design & Layout**
+---
 
-Completed so far:
-- **Phase 1:** React + Vite + Tailwind CSS v4 + Lucide React project structure and automated GitHub Pages workflow (`.github/workflows/deploy.yml`)
-- **Phase 2:** Deep Crimson Burgundy & Warm Ivory Cream design system, dark/light theme toggle with `localStorage` persistence, responsive sidebar & header, redesigned Dashboard, and dedicated placeholder pages
+## About the Project
+
+### What is CPU Scheduling?
+In multitasking operating systems, multiple runnable processes compete for CPU execution time. **CPU scheduling** is the mechanism by which the operating system selects which ready process receives the processor next, balancing responsiveness, fairness, and CPU utilization.
+
+### What is Round Robin Scheduling?
+**Round Robin (RR)** is a preemptive scheduling algorithm designed for time-sharing environments. Instead of allowing a single process to run to completion while others wait indefinitely, every ready process is granted a fixed, equal slice of CPU time in circular First-In, First-Out (FIFO) order.
+
+### Why is a Time Quantum Required?
+The **Time Quantum (`q`)** defines the maximum duration a process may run before the scheduler preempts it:
+- If `q` is very small, responsiveness improves, but frequent context switching increases overhead.
+- If `q` is very large, processes complete within their first slice and Round Robin degrades toward First-Come, First-Served (FCFS).
+
+### How Does the Ready Queue Work?
+The ready queue operates as a strict FIFO queue. Newly arriving processes enter the tail of the queue as soon as their arrival time is reached. When a running process exhausts its time quantum without finishing, it is preempted and appended to the tail of the queue after any processes that arrived at or before that boundary.
+
+---
+
+## Problem Statement
+
+When multiple processes share a single CPU, non-preemptive execution allows long CPU-bound jobs to monopolize the processor and starve shorter interactive tasks. Round Robin solves this fairness problem by enforcing bounded time slices (`q`), guaranteeing that every process in the ready queue makes regular progress without starvation.
+
+---
+
+## Features
+
+### Completed Features
+
+**Phase 1 – Project Setup**
+- React + Vite + Tailwind CSS v4 + Lucide React initialization
+- Modular project structure and GitHub Pages base-path configuration (`/Round-Robin-Algo/`)
+- Automated GitHub Actions workflow (`.github/workflows/deploy.yml`)
+
+**Phase 2 – UI Design & Layout**
+- Editorial design system in **Sandy White (`#F4F1EA`)** and **Deep Olive (`#3D4D39`)**
+- Persistent **Light** (Sandy White) and **Dark** (Dark Olive) theme toggle via `localStorage`
+- Responsive collapsible sidebar, mobile drawer, breadcrumb header, redesigned Dashboard, and module placeholders
+
+**Phase 3 – Process Management**
+- Add, edit, and delete processes (`id`, `arrivalTime`, `burstTime`)
+- Input validation (unique Process IDs, non-negative Arrival Time, positive Burst Time, whitespace trimming)
+- Confirmation dialog before clearing all processes
+- Automatic `localStorage` persistence (`rr-scheduler-processes`) with safe handling for missing or malformed JSON
+
+**Phase 4 – Round Robin Scheduling Algorithm**
+- Pure, UI-independent Round Robin engine (`runRoundRobin(processes, timeQuantum)`)
+- FIFO ready queue supporting arbitrary arrival times, exact boundary arrivals, CPU idle intervals, and floating-point-safe time arithmetic
+- Scheduler page displaying Process Manager inputs, configurable Time Quantum (`q > 0`), simulation summary metrics (total processes, simulation time, CPU busy time, CPU idle time, context switches), and chronological execution timeline preview
+- Automated unit test suite (`tests/roundRobin.test.js`) using Node's built-in test runner
+
+### Planned Features
+- **Phase 5:** Interactive Gantt Chart Visualization
+- **Phase 6:** Per-Process Waiting Time & Turnaround Time Calculations
+- **Phase 7:** Step-by-Step Interactive Simulation Controls
+- **Phase 8:** Multi-Quantum Performance Analysis & Comparison
+- **Phase 9:** End-to-End Testing & Performance Optimization
+- **Phase 10:** Final Deployment & Academic Documentation Polish
+
+---
 
 ## Technology Stack
 
@@ -16,42 +75,177 @@ Completed so far:
 - **Build Tool:** Vite 8
 - **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`)
 - **Icons:** Lucide React
-- **Hosting:** GitHub Pages (via GitHub Actions)
+- **Persistence:** Browser `localStorage`
+- **Testing:** Node.js native test runner (`node --test`)
+- **Linting:** `oxlint`
+- **CI/CD & Hosting:** GitHub Actions + GitHub Pages
 
-## Installation
+---
 
-```bash
-npm install
+## Algorithm Explanation
+
+1. **Sort & Index:** Sort processes by `arrivalTime`, breaking ties deterministically by original input order.
+2. **Initialize Clock:** Start simulation clock `t = 0` and enqueue all processes with `arrivalTime <= t`.
+3. **Handle CPU Idle:** If the ready queue is empty, record an `IDLE` interval from `t` to the next process's `arrivalTime`, advance `t`, and enqueue arriving processes.
+4. **Dispatch:** Dequeue the front process and execute for `slice = min(timeQuantum, remainingTime)`.
+5. **Advance & Enqueue:** Advance `t = t + slice`, subtract `slice` from `remainingTime`, and enqueue any processes whose `arrivalTime <= t`.
+6. **Requeue or Complete:** If `remainingTime > 0`, append the current process to the tail of the ready queue (after newly arrived processes). Otherwise, record its `completionTime`.
+7. **Repeat:** Continue until all processes complete.
+
+### Worked Example (`Time Quantum = 2`)
+
+| Process ID | Arrival Time | Burst Time |
+| ---------- | ------------ | ---------- |
+| `P1`       | `0`          | `5`        |
+| `P2`       | `1`          | `3`        |
+| `P3`       | `2`          | `1`        |
+
+- **Execution Sequence:** `P1 → P2 → P3 → P1 → P2 → P1`
+- **Timeline Segments:** `P1 [0–2]`, `P2 [2–4]`, `P3 [4–5]`, `P1 [5–7]`, `P2 [7–8]`, `P1 [8–9]`
+- **Completion Times:** `P1 = 9`, `P2 = 8`, `P3 = 5`
+- **Total Simulation Time:** `9` (Busy: `9`, Idle: `0`, Context Switches: `5`)
+
+---
+
+## Project Structure
+
+```text
+round-robin-scheduler/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
+├── public/
+│   └── favicon.svg
+├── src/
+│   ├── algorithms/
+│   │   └── roundRobin.js
+│   ├── assets/
+│   ├── components/
+│   │   ├── common/
+│   │   │   ├── Logo.jsx
+│   │   │   ├── NavigationItem.jsx
+│   │   │   ├── PlaceholderPage.jsx
+│   │   │   └── ThemeToggle.jsx
+│   │   ├── layout/
+│   │   │   ├── DashboardLayout.jsx
+│   │   │   ├── Header.jsx
+│   │   │   └── Sidebar.jsx
+│   │   └── process/
+│   │       ├── DeleteConfirmation.jsx
+│   │       ├── EmptyProcessState.jsx
+│   │       ├── ProcessForm.jsx
+│   │       ├── ProcessRow.jsx
+│   │       └── ProcessTable.jsx
+│   ├── hooks/
+│   │   ├── useProcesses.js
+│   │   ├── useScheduler.js
+│   │   └── useTheme.js
+│   ├── pages/
+│   │   ├── Dashboard.jsx
+│   │   ├── GanttChart.jsx
+│   │   ├── PerformanceAnalysis.jsx
+│   │   ├── ProcessManager.jsx
+│   │   └── Scheduler.jsx
+│   ├── styles/
+│   │   └── index.css
+│   ├── utils/
+│   │   ├── navigation.js
+│   │   ├── processStorage.js
+│   │   ├── processValidation.js
+│   │   └── schedulingHelpers.js
+│   ├── App.jsx
+│   └── main.jsx
+├── tests/
+│   └── roundRobin.test.js
+├── index.html
+├── package.json
+├── README.md
+└── vite.config.js
 ```
 
-## Local Development
+---
+
+## Installation and Local Setup
 
 ```bash
+git clone https://github.com/ayush35099-cloud/Round-Robin-Algo.git
+cd Round-Robin-Algo
+npm install
 npm run dev
 ```
 
-## Build
+Open the local URL printed by Vite (typically `http://localhost:5173/Round-Robin-Algo/`) in your browser.
 
+---
+
+## Production Build & Testing
+
+Run unit tests:
+```bash
+npm test
+```
+
+Run linter:
+```bash
+npm run lint
+```
+
+Generate the production bundle in `dist/`:
 ```bash
 npm run build
 ```
 
-To preview the production build locally:
+---
 
-```bash
-npm run preview
-```
+## Deployment
 
-## GitHub Pages Deployment
+This project deploys automatically to **GitHub Pages** via `.github/workflows/deploy.yml` whenever commits are pushed to `main` (or triggered manually via `workflow_dispatch`):
+1. Checks out the repository and installs dependencies with `npm ci`.
+2. Builds the Vite bundle with `base: '/Round-Robin-Algo/'` into `dist/`.
+3. Configures GitHub Pages, uploads the `dist/` artifact, and deploys to the `github-pages` environment.
 
-Deployment is automated using `.github/workflows/deploy.yml`:
-1. Push commits to the `main` branch (or trigger `workflow_dispatch` manually from the Actions tab).
-2. In your GitHub repository settings, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. The workflow builds the `dist/` directory and deploys it to GitHub Pages.
+- **Live URL:** https://ayush35099-cloud.github.io/Round-Robin-Algo/
 
-`base` in `vite.config.js` is configured as `/Round-Robin-Algo/`.
+---
 
-## Links
+## Usage Guide
 
-- **GitHub Repository:** https://github.com/ayush35099-cloud/Round-Robin-Algo.git
-- **Live Website:** https://ayush35099-cloud.github.io/Round-Robin-Algo/
+1. Open the website at https://ayush35099-cloud.github.io/Round-Robin-Algo/.
+2. Navigate to **Process Manager** from the sidebar.
+3. Add processes with unique Process IDs, non-negative Arrival Times, and positive Burst Times.
+4. Open **Scheduler** from the sidebar or the **Go to Scheduler** button.
+5. Configure a positive **Time Quantum** (default `2`).
+6. Click **Run Simulation** to execute the Round Robin algorithm.
+7. Review the **Simulation Summary** and chronological **Execution Timeline**.
+
+---
+
+## Development Roadmap
+
+- **Phase 1 – Project Setup:** COMPLETED
+- **Phase 2 – UI Design & Layout:** COMPLETED
+- **Phase 3 – Process Management:** COMPLETED
+- **Phase 4 – Round Robin Algorithm:** COMPLETED
+- **Phase 5 – Gantt Chart Visualization:** PLANNED
+- **Phase 6 – Performance Calculations:** PLANNED
+- **Phase 7 – Interactive Simulation:** PLANNED
+- **Phase 8 – Performance Analysis:** PLANNED
+- **Phase 9 – Testing & Optimization:** PLANNED
+- **Phase 10 – Final Deployment & Documentation:** PLANNED
+
+---
+
+## Project Goals and Learning Outcomes
+
+- **CPU Scheduling:** Understanding preemptive processor allocation across competing tasks.
+- **FIFO Queues:** Modeling circular ready-queue ordering and deterministic arrival tie-breaking.
+- **Time Slicing:** Observing how Time Quantum selection governs preemption frequency and context switches.
+- **Process Management:** Validating, persisting, and decoupling process input state from scheduling logic.
+- **Algorithm Simulation:** Building a pure, unit-tested scheduling engine independent of UI state.
+
+---
+
+## Author
+
+- **Author:** Ayush Anjan Choudhary
+- **GitHub:** https://github.com/ayush35099-cloud

@@ -29,8 +29,8 @@ export const NAV_ITEMS = [
     id: 'scheduler',
     label: 'Scheduler',
     icon: Cpu,
-    isImplemented: false,
-    phaseLabel: 'Phase 4',
+    isImplemented: true,
+    phaseLabel: 'Active',
     description:
       'Configure the time quantum and execute step-by-step Round Robin allocation.',
   },

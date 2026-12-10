@@ -113,14 +113,14 @@ export default function Sidebar({
                   className="font-semibold tracking-wide uppercase"
                   style={{ color: 'var(--text-sidebar)' }}
                 >
-                  Phase 03
+                  Phase 04
                 </span>
               </div>
               <p
                 className="font-serif-heading text-sm italic"
                 style={{ color: 'var(--text-sidebar-muted)' }}
               >
-                Process Management Module
+                Round Robin Scheduling Engine
               </p>
             </div>
           )}

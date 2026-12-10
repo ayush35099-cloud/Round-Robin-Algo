@@ -22,7 +22,7 @@ export default function App() {
       case 'process-manager':
         return <ProcessManager onNavigate={setActiveId} />;
       case 'scheduler':
-        return <Scheduler onBack={goHome} />;
+        return <Scheduler onNavigate={setActiveId} />;
       case 'gantt-chart':
         return <GanttChart onBack={goHome} />;
       case 'performance-analysis':
