@@ -1,8 +1,9 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { IDLE_STYLE } from '../../utils/ganttColors';
 
 /**
- * Proportional horizontal Gantt chart with aligned timestamps and hover/tap inspection.
+ * Proportional horizontal Gantt chart with aligned timestamps, hover/tap
+ * inspection, and live playback highlighting + auto-scroll.
  */
 export default function HorizontalGanttChart({
   timeline,
@@ -10,7 +11,11 @@ export default function HorizontalGanttChart({
   colorMap,
   activeIndex,
   onSelectSegment,
+  playbackSegmentIndex = -1,
+  playbackStatus = 'Ready',
 }) {
+  const segmentRefs = useRef([]);
+
   const markers = useMemo(() => {
     if (!timeline.length || totalDuration <= 0) {
       return [];
@@ -25,9 +30,34 @@ export default function HorizontalGanttChart({
     return points;
   }, [timeline, totalDuration]);
 
-  const activeSegment =
-    activeIndex !== null && timeline[activeIndex] ? timeline[activeIndex] : null;
+  useEffect(() => {
+    if (playbackSegmentIndex < 0) {
+      return;
+    }
+    const target = segmentRefs.current[playbackSegmentIndex];
+    if (target && typeof target.scrollIntoView === 'function') {
+      target.scrollIntoView({
+        behavior: 'smooth',
+        inline: 'nearest',
+        block: 'nearest',
+      });
+    }
+  }, [playbackSegmentIndex]);
 
+  const inspectedIndex =
+    activeIndex !== null
+      ? activeIndex
+      : playbackSegmentIndex >= 0
+        ? playbackSegmentIndex
+        : null;
+
+  const activeSegment =
+    inspectedIndex !== null && timeline[inspectedIndex]
+      ? timeline[inspectedIndex]
+      : null;
+
+  const isPlaybackActive = playbackSegmentIndex >= 0;
+  const isCompletedAll = playbackStatus === 'Completed';
   const minTrackWidth = Math.max(620, timeline.length * 76);
 
   return (
@@ -39,7 +69,10 @@ export default function HorizontalGanttChart({
         borderColor: 'var(--border-subtle)',
       }}
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-4" style={{ borderColor: 'var(--border-subtle)' }}>
+      <div
+        className="flex flex-wrap items-center justify-between gap-3 border-b pb-4"
+        style={{ borderColor: 'var(--border-subtle)' }}
+      >
         <div>
           <h2
             id="gantt-visual-heading"
@@ -54,7 +87,6 @@ export default function HorizontalGanttChart({
           </p>
         </div>
 
-        {/* Accessible Segment Inspector (works for both desktop hover and mobile tap) */}
         <div
           aria-live="polite"
           className="border px-3 py-2 text-xs"
@@ -90,7 +122,6 @@ export default function HorizontalGanttChart({
       {/* Horizontally scrollable chart track */}
       <div className="mt-6 overflow-x-auto pb-2">
         <div style={{ minWidth: `${minTrackWidth}px` }}>
-          {/* Execution Blocks */}
           <div
             className="flex h-16 w-full border"
             style={{ borderColor: 'var(--border-strong)' }}
@@ -99,15 +130,39 @@ export default function HorizontalGanttChart({
           >
             {timeline.map((segment, index) => {
               const widthPercent = (segment.duration / totalDuration) * 100;
-              const isHighlighted = activeIndex === index;
-              const isDimmed = activeIndex !== null && !isHighlighted;
+              const isManuallyHighlighted = activeIndex === index;
+              const isPlayingCurrent =
+                isPlaybackActive &&
+                !isCompletedAll &&
+                playbackSegmentIndex === index;
+              const isUpcoming =
+                isPlaybackActive &&
+                !isCompletedAll &&
+                index > playbackSegmentIndex;
+              const isFinishedSegment =
+                isCompletedAll ||
+                (isPlaybackActive && index < playbackSegmentIndex);
+
               const style = segment.isIdle
                 ? IDLE_STYLE
                 : colorMap[segment.processId];
 
+              let opacity = 1;
+              if (activeIndex !== null && !isManuallyHighlighted) {
+                opacity = 0.65;
+              } else if (isUpcoming) {
+                opacity = 0.5;
+              }
+
+              const hasStrongOutline =
+                isManuallyHighlighted || isPlayingCurrent;
+
               return (
                 <button
                   key={`${segment.processId}-${segment.startTime}-${index}`}
+                  ref={(el) => {
+                    segmentRefs.current[index] = el;
+                  }}
                   type="button"
                   role="listitem"
                   onMouseEnter={() => onSelectSegment(index)}
@@ -115,7 +170,7 @@ export default function HorizontalGanttChart({
                   onFocus={() => onSelectSegment(index)}
                   onBlur={() => onSelectSegment(null)}
                   onClick={() =>
-                    onSelectSegment(isHighlighted ? null : index)
+                    onSelectSegment(isManuallyHighlighted ? null : index)
                   }
                   title={`${segment.isIdle ? 'CPU IDLE' : segment.processId}: ${segment.startTime}–${segment.endTime} (Duration: ${segment.duration})`}
                   aria-label={`${segment.isIdle ? 'CPU IDLE' : segment.processId} from ${segment.startTime} to ${segment.endTime}, duration ${segment.duration}`}
@@ -123,8 +178,8 @@ export default function HorizontalGanttChart({
                     width: `${widthPercent}%`,
                     background: style.background,
                     color: style.text,
-                    opacity: isDimmed ? 0.65 : 1,
-                    outline: isHighlighted
+                    opacity,
+                    outline: hasStrongOutline
                       ? '2px solid var(--text-heading)'
                       : 'none',
                     outlineOffset: '-2px',
@@ -133,11 +188,19 @@ export default function HorizontalGanttChart({
                     index < timeline.length - 1 ? 'border-r' : ''
                   }`}
                 >
+                  {isPlayingCurrent && (
+                    <span
+                      className="absolute inset-x-0 top-0 h-1"
+                      style={{ backgroundColor: 'var(--text-heading)' }}
+                      aria-hidden="true"
+                    />
+                  )}
                   <span className="truncate text-xs font-semibold tracking-tight">
                     {segment.isIdle ? 'IDLE' : segment.processId}
                   </span>
                   <span className="truncate text-[10px] opacity-85 tabular-nums">
                     {segment.startTime}–{segment.endTime}
+                    {isFinishedSegment ? ' · ✓' : ''}
                   </span>
                 </button>
               );

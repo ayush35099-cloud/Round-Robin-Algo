@@ -1,12 +1,15 @@
 import { Activity, ArrowRight } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import HorizontalGanttChart from '../components/gantt/HorizontalGanttChart';
+import PlaybackControls from '../components/gantt/PlaybackControls';
 import ProcessLegend from '../components/gantt/ProcessLegend';
+import ProcessStatusPanel from '../components/gantt/ProcessStatusPanel';
 import TimelineTable from '../components/gantt/TimelineTable';
+import { usePlayback } from '../hooks/usePlayback';
 import { buildProcessColorMap } from '../utils/ganttColors';
 
 /**
- * Phase 5 Gantt Chart visualization page consuming actual Round Robin timeline results.
+ * Phase 5 & Phase 7 Gantt Chart and Interactive Playback page.
  */
 export default function GanttChart({ result, onNavigate }) {
   const [activeIndex, setActiveIndex] = useState(null);
@@ -19,14 +22,23 @@ export default function GanttChart({ result, onNavigate }) {
       result.summary.totalSimulationTime > 0,
   );
 
+  const playback = usePlayback(hasValidResult ? result : null);
+
   const { colorMap, legendItems, hasIdle } = useMemo(
     () => buildProcessColorMap(hasValidResult ? result.timeline : []),
     [hasValidResult, result],
   );
 
+  const highlightedIndex =
+    activeIndex !== null
+      ? activeIndex
+      : playback.currentSegmentIndex >= 0
+        ? playback.currentSegmentIndex
+        : null;
+
   return (
     <div className="space-y-10 pb-8">
-      {/* A. Chart Header */}
+      {/* Chart Header */}
       <section
         className="flex flex-col justify-between gap-6 border-b pb-8 lg:flex-row lg:items-end"
         style={{ borderColor: 'var(--border-subtle)' }}
@@ -36,7 +48,7 @@ export default function GanttChart({ result, onNavigate }) {
             className="text-xs font-medium tracking-[0.2em] uppercase"
             style={{ color: 'var(--text-muted)' }}
           >
-            Phase 05 · Timeline Visualization
+            Phase 07 · Interactive Playback &amp; Timeline
           </p>
           <h1
             className="font-serif-heading mt-2 text-4xl font-semibold tracking-tight sm:text-5xl"
@@ -138,7 +150,7 @@ export default function GanttChart({ result, onNavigate }) {
             className="font-serif-heading mt-4 text-2xl font-semibold"
             style={{ color: 'var(--text-heading)' }}
           >
-            No scheduling results available.
+            No simulation available for playback.
           </h2>
 
           <p
@@ -146,7 +158,7 @@ export default function GanttChart({ result, onNavigate }) {
             style={{ color: 'var(--text-muted)' }}
           >
             Configure a time quantum and run a Round Robin simulation in the
-            Scheduler to generate the CPU execution Gantt chart.
+            Scheduler to generate the interactive CPU execution timeline.
           </p>
 
           <button
@@ -165,6 +177,12 @@ export default function GanttChart({ result, onNavigate }) {
         </section>
       ) : (
         <div className="space-y-8">
+          <PlaybackControls
+            playback={playback}
+            totalDuration={result.summary.totalSimulationTime}
+            totalSegments={result.timeline.length}
+          />
+
           <ProcessLegend legendItems={legendItems} hasIdle={hasIdle} />
 
           <HorizontalGanttChart
@@ -173,12 +191,19 @@ export default function GanttChart({ result, onNavigate }) {
             colorMap={colorMap}
             activeIndex={activeIndex}
             onSelectSegment={setActiveIndex}
+            playbackSegmentIndex={playback.currentSegmentIndex}
+            playbackStatus={playback.playbackStatus}
+          />
+
+          <ProcessStatusPanel
+            processStates={playback.processStates}
+            colorMap={colorMap}
           />
 
           <TimelineTable
             timeline={result.timeline}
             colorMap={colorMap}
-            activeIndex={activeIndex}
+            activeIndex={highlightedIndex}
             onSelectSegment={setActiveIndex}
           />
         </div>

@@ -5,7 +5,7 @@ An interactive, client-side Operating Systems web application built to simulate 
 - **GitHub Repository:** https://github.com/ayush35099-cloud/Round-Robin-Algo
 - **Live Website:** https://ayush35099-cloud.github.io/Round-Robin-Algo/
 - **Technology Stack:** React 19, Vite 8, JavaScript (ES Modules), Tailwind CSS v4, Lucide React, Node.js Test Runner, GitHub Actions, GitHub Pages
-- **Current Development Status:** **Phase 6 – Performance Metrics & Analysis (Completed)**
+- **Current Development Status:** **Phase 7 – Interactive CPU Simulation Playback (Completed)**
 
 ---
 
@@ -74,8 +74,14 @@ When multiple processes share a single CPU, non-preemptive execution allows long
 - **Understanding Performance Metrics** section with student-friendly definitions and formulas
 - Automatic stale-result invalidation whenever processes or time quantum change
 
+**Phase 7 – Interactive CPU Simulation Playback**
+- Interactive playback controller (`usePlayback`) animating the pre-computed `runRoundRobin` timeline without recalculating scheduling
+- **Play / Pause / Resume / Reset** and **Step Forward / Step Backward** controls with boundary disabling and `"Simulation completed."` state
+- Adjustable playback speed selector (**0.5x**, **1x**, **2x**, **4x**) using proportional recursive `setTimeout` timing (`1 simulation unit = 500ms` at `1x`)
+- Live **Simulation Time** clock supporting fractional timestamps, active Gantt segment highlighting, auto-scroll, and `CPU IDLE` handling
+- Real-time **Process Status** panel tracking `NOT ARRIVED`, `READY`, `RUNNING`, and `COMPLETED` states
+
 ### Planned Features
-- **Phase 7:** Step-by-Step Interactive Simulation Controls
 - **Phase 8:** Multi-Quantum Performance Analysis & Comparison
 - **Phase 9:** End-to-End Testing & Performance Optimization
 - **Phase 10:** Final Deployment & Academic Documentation Polish
@@ -141,7 +147,9 @@ round-robin-scheduler/
 │   │   │   └── ThemeToggle.jsx
 │   │   ├── gantt/
 │   │   │   ├── HorizontalGanttChart.jsx
+│   │   │   ├── PlaybackControls.jsx
 │   │   │   ├── ProcessLegend.jsx
+│   │   │   ├── ProcessStatusPanel.jsx
 │   │   │   └── TimelineTable.jsx
 │   │   ├── layout/
 │   │   │   ├── DashboardLayout.jsx
@@ -159,6 +167,7 @@ round-robin-scheduler/
 │   │       ├── ProcessRow.jsx
 │   │       └── ProcessTable.jsx
 │   ├── hooks/
+│   │   ├── usePlayback.js
 │   │   ├── useProcesses.js
 │   │   ├── useScheduler.js
 │   │   └── useTheme.js
@@ -174,6 +183,7 @@ round-robin-scheduler/
 │   │   ├── ganttColors.js
 │   │   ├── navigation.js
 │   │   ├── performanceMetrics.js
+│   │   ├── playbackHelpers.js
 │   │   ├── processStorage.js
 │   │   ├── processValidation.js
 │   │   └── schedulingHelpers.js
@@ -182,6 +192,7 @@ round-robin-scheduler/
 ├── tests/
 │   ├── ganttColors.test.js
 │   ├── performanceMetrics.test.js
+│   ├── playback.test.js
 │   └── roundRobin.test.js
 ├── index.html
 ├── package.json
@@ -242,7 +253,7 @@ This project deploys automatically to **GitHub Pages** via `.github/workflows/de
 4. Open **Scheduler** from the sidebar or the **Go to Scheduler** button.
 5. Configure a positive **Time Quantum** (default `2`).
 6. Click **Run Simulation** to execute the Round Robin algorithm.
-7. Review the **Simulation Summary**, then click **View Gantt Chart** (or open **Gantt Chart** in the sidebar) to inspect the proportional CPU Execution Timeline, timestamps, and segment details.
+7. Review the **Simulation Summary**, then click **View Gantt Chart** (or open **Gantt Chart** in the sidebar) to inspect the proportional CPU Execution Timeline and use **Play / Pause / Step / Speed** controls to watch process states evolve in real time.
 8. Open **Performance Analysis** in the sidebar to review per-process CT, TAT, WT, averages, CPU Utilization, Throughput, and metric formulas.
 
 ---
@@ -255,7 +266,7 @@ This project deploys automatically to **GitHub Pages** via `.github/workflows/de
 - **Phase 4 – Round Robin Algorithm:** COMPLETED
 - **Phase 5 – Gantt Chart Visualization:** COMPLETED
 - **Phase 6 – Performance Calculations:** COMPLETED
-- **Phase 7 – Interactive Simulation:** PLANNED
+- **Phase 7 – Interactive Simulation:** COMPLETED
 - **Phase 8 – Performance Analysis:** PLANNED
 - **Phase 9 – Testing & Optimization:** PLANNED
 - **Phase 10 – Final Deployment & Documentation:** PLANNED
